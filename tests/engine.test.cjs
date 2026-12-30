@@ -1,0 +1,134 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const htmlPath = path.join(__dirname, '..', 'index.html');
+const html = fs.readFileSync(htmlPath, 'utf8');
+const match = html.match(/<script id="engine">([\s\S]*?)<\/script>/);
+assert.ok(match, 'Engine script block must exist in index.html');
+
+const ctx = {};
+vm.createContext(ctx);
+vm.runInContext(match[1], ctx);
+const B = ctx.PocketBlitz;
+assert.ok(B, 'PocketBlitz must be exposed on globalThis');
+
+let passed = 0;
+function test(name, fn) {
+  fn();
+  passed++;
+  console.log(`PASS: ${name}`);
+}
+
+test('determinism: identical seed and config produce identical future', () => {
+  const cfg = { map: 'PLAINS', doc: 'BLITZ', ai: 'MASTER', plan: 'NORTH', seed: 'TEST-DET' };
+  const s1 = B.scenario(cfg);
+  const s2 = B.scenario(cfg);
+  for (let i = 0; i < 60 && !s1.finished; i++) {
+    B.step(s1);
+    B.step(s2);
+  }
+  assert.equal(B.serialize(s1), B.serialize(s2));
+});
+
+test('entrenchment: builds while stationary and supplied, boosts defense, reduced by SPG, resets on move', () => {
+  const s = B.scenario({ map: 'PLAINS', doc: 'BLITZ', ai: 'NORMAL', plan: 'BALANCED', seed: 'ENTRENCH1' });
+  const inf = s.units.find(u => u.team === 'ALLY' && u.type === 'INF' && u.group === 'HQ');
+  assert.ok(inf, 'HQ infantry should exist');
+  const baseDef = B.defensePower(s, inf, false);
+
+  for (let i = 0; i < 24; i++) B.step(s, { ai: false });
+  assert.ok(inf.entrench > 80, `Expected high entrenchment after 24h stationary, got ${inf.entrench}`);
+
+  const entrenchedDef = B.defensePower(s, inf, false);
+  const vsSpgDef = B.defensePower(s, inf, true);
+  assert.ok(entrenchedDef > baseDef * 1.15, 'Entrenchment should boost defense power');
+  assert.ok(vsSpgDef < entrenchedDef, 'SPG siege should reduce entrenchment + terrain defense');
+
+  // Moving resets entrenchment
+  const nb = B.neighbors(s, s.cells[B.loc(inf)]).find(h => B.pass(h) && !B.unitAt(s, h));
+  assert.ok(nb, 'Free neighbor should exist');
+  B.order(s, inf.id, nb.id);
+  for (let i = 0; i < 45 && B.loc(inf) !== nb.id; i++) B.step(s, { ai: false });
+  assert.equal(B.loc(inf), nb.id, 'Unit should have moved');
+  assert.equal(inf.entrench, 0, 'Entrenchment should reset upon moving');
+});
+
+test('airdropSupply: restores supply to isolated unit and adjacent allies for 24h without creating land supply', () => {
+  const s = B.scenario({ map: 'PLAINS', doc: 'BLITZ', ai: 'NORMAL', plan: 'BALANCED', seed: 'AIRDROP1' });
+  const u = s.units.find(x => x.team === 'ALLY' && x.group === 'NORTH');
+  assert.ok(u);
+
+  // Isolate the unit by making all surrounding cells neutral
+  const h = s.cells[B.loc(u)];
+  for (const nb of B.neighbors(s, h)) {
+    if (!nb.capitalFor) nb.owner = null;
+  }
+  B.refreshSupply(s, false);
+  assert.equal(u.supplied, false, 'Unit should be unsupplied when isolated');
+  assert.equal(h.supply.ALLY, false, 'Cell should not have land supply');
+
+  const cpBefore = s.cp.ALLY;
+  const res = B.airdropSupply(s, u.id, 'ALLY');
+  assert.equal(res.ok, true, 'Airdrop should succeed');
+  assert.equal(s.cp.ALLY, cpBefore - B.costs(s).airdrop, 'CP should be deducted');
+  assert.equal(u.airdrop, B.AIRDROP_HOURS, 'Airdrop duration should be 24h');
+  assert.equal(u.supplied, true, 'Unit should now be supplied via airdrop');
+  assert.equal(h.supply.ALLY, false, 'Land supply on cell must remain false');
+
+  // Cannot double-drop immediately while airdrop >= 18
+  const dup = B.airdropSupply(s, u.id, 'ALLY');
+  assert.equal(dup.ok, false, 'Duplicate airdrop on already supplied unit should be rejected');
+
+  // After 24 ticks, airdrop expires and unit becomes unsupplied again (if still isolated)
+  for (const x of s.units) B.halt(s, x.id);
+  for (let i = 0; i < 24; i++) B.step(s, { ai: false });
+  assert.equal(u.airdrop, 0, 'Airdrop timer should expire after 24h');
+  assert.equal(u.supplied, false, 'Unit should lose supply after airdrop expires');
+});
+
+test('history: records snapshots at tick 0 and every 12 ticks', () => {
+  const s = B.scenario({ map: 'FOREST', doc: 'INFILTRATION', ai: 'NORMAL', plan: 'SOUTH', seed: 'HIST1' });
+  assert.equal(s.history.length, 1);
+  assert.equal(s.history[0].tick, 0);
+  for (let i = 0; i < 36 && !s.finished; i++) B.step(s);
+  assert.ok(s.history.length >= 4, `Expected >=4 history points at 36h, got ${s.history.length}`);
+  assert.equal(s.history.at(-1).tick, 36);
+});
+
+test('save/restore: v7 roundtrip and backward compatibility with v6 save data', () => {
+  const s = B.scenario({ map: 'CORRIDOR', doc: 'FIREPOWER', ai: 'MASTER', plan: 'BALANCED', seed: 'SAVE1' });
+  for (let i = 0; i < 24 && !s.finished; i++) B.step(s);
+  const rawV7 = B.serialize(s);
+  const restoredV7 = B.restore(rawV7);
+  assert.equal(B.serialize(restoredV7), rawV7, 'v7 roundtrip must be lossless');
+
+  // Simulate a v6 save (version: 6, no entrench/airdrop/history)
+  const v6Obj = JSON.parse(rawV7);
+  v6Obj.version = 6;
+  delete v6Obj.history;
+  for (const u of v6Obj.units) {
+    delete u.entrench;
+    delete u.airdrop;
+  }
+  const restoredV6 = B.restore(JSON.stringify(v6Obj));
+  assert.equal(restoredV6.tick, s.tick);
+  assert.ok(restoredV6.units.every(u => u.entrench === 0 && u.airdrop === 0));
+  assert.ok(Array.isArray(restoredV6.history) && restoredV6.history.length >= 1);
+});
+
+test('manpower conservation invariant holds across 120 ticks of Master AI playout', () => {
+  const s = B.scenario({ map: 'PLAINS', doc: 'BLITZ', ai: 'MASTER', plan: 'BALANCED', seed: 'CONSERVE1' });
+  for (let i = 0; i < 120 && !s.finished; i++) B.step(s);
+  for (const team of B.TEAMS) {
+    const alive = s.units.filter(u => u.team === team).reduce((n, u) => n + B.U[u.type].men * u.str / 100, 0);
+    const diff = Math.abs((alive + s.loss[team]) - s.received[team]);
+    assert.ok(diff < 1, `Manpower conservation failed for ${team}: alive(${alive}) + loss(${s.loss[team]}) != received(${s.received[team]})`);
+  }
+  const enemyKpi = s.kpi.combat + s.kpi.pocket;
+  assert.ok(Math.abs(enemyKpi - s.loss.ENEMY) < 1, 'Enemy KPI total must equal enemy loss');
+});
+
+console.log(`\nAll ${passed} tests passed.`);

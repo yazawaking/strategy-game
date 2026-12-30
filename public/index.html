@@ -32,17 +32,18 @@ dialog{background:#1b292b;color:var(--ink);border:1px solid #59746b;border-radiu
 /* v6: compact mission controls keep the map available on a phone. */
 .plan-pick{margin-top:18px}.plan-pick p{margin-top:7px}.plan-cards{display:grid;gap:10px;margin-top:18px}.plan-cards button{text-align:left;background:#243a35;border:1px solid #567467;border-radius:5px;padding:15px;color:var(--ink)}.plan-cards b{color:var(--gold);font-size:14px}.plan-cards small{display:block;font-size:12px;line-height:1.7;color:var(--sub);margin-top:6px}
 #mission-mode{font:11px var(--sans);background:#263e39;color:var(--gold);border:1px solid #7e9064;border-radius:4px;padding:6px;min-height:34px;min-width:72px}.unit-controls{flex-wrap:wrap}.unit-controls #mission-mode{flex-basis:100%}#run-toggle{min-width:150px}#auto-pause{white-space:nowrap}#command-title{font-size:12px}.mission-caption{color:var(--gold)}
-@media(max-width:700px){.unit-controls{flex-wrap:nowrap}.unit-controls #unit-prev,.unit-controls #unit-next{display:none}.unit-controls #mission-mode{flex:1;min-width:64px;width:64px;font-size:10px;min-height:31px}#run-toggle{min-width:111px;justify-content:center}.execution-dock #battle-plan{font-size:10px;padding:6px;white-space:nowrap}.execution-dock #undo-order{font-size:0;width:32px;min-width:32px;padding:5px}.execution-dock #undo-order::before{content:'↶';font-size:17px}#command-title{font-size:10px}#auto-pause{font-size:9px;padding:5px}#phase-chip{font-size:8px;padding:5px}#pace-toggle{font-size:10px;min-width:38px;padding:5px}.map-hint{max-width:calc(100% - 124px)}}
+.skill.airdrop{color:var(--green);border-color:#4b6a52;background:#22382b}.skill.airdrop.urgent{border-color:var(--gold);box-shadow:0 0 0 1px #e7cf8e55}.intel-chip{margin-left:auto;font-size:9px;color:var(--red);background:#2c1f1e;border:1px solid #6a443e;border-radius:3px;padding:2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44%;flex:0 1 auto}.report-chart-wrap{margin-top:20px;border:1px solid var(--line);border-radius:4px;background:#131d1f;padding:12px}.report-chart-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--sub);margin-bottom:8px}.report-chart-legend{display:flex;gap:12px}.report-chart-wrap canvas{width:100%;height:110px;display:block}
+@media(max-width:700px){.unit-controls{flex-wrap:nowrap}.unit-controls #unit-prev,.unit-controls #unit-next{display:none}.unit-controls #mission-mode{flex:1;min-width:64px;width:64px;font-size:10px;min-height:31px}#run-toggle{min-width:111px;justify-content:center}.execution-dock #battle-plan{font-size:10px;padding:6px;white-space:nowrap}.execution-dock #undo-order{font-size:0;width:32px;min-width:32px;padding:5px}.execution-dock #undo-order::before{content:'↶';font-size:17px}#command-title{font-size:10px}#auto-pause{font-size:9px;padding:5px}#phase-chip{font-size:8px;padding:5px}#pace-toggle{font-size:10px;min-width:38px;padding:5px}.map-hint{max-width:calc(100% - 124px)}.skill-grid{gap:4px}.skill{padding:5px 6px;min-height:30px}.intel-chip{display:none}}
 @media(max-width:370px){#phase-chip{display:none}.execution-dock{gap:4px}#run-toggle{min-width:104px}.controlbar .control-left{gap:3px}}
 </style>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="m14 2-9 12h7l-2 8 9-12h-7z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM12 8v8m-4-4h8"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M5 16V8h7v10h7V8"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h.01M16 16h.01M12 12h.01M16 8h.01M8 16h.01" stroke-width="3"/></symbol><symbol id="i-plain" viewBox="0 0 24 24"><path d="M2 18h20M4 13l4-3 4 3 4-5 4 5M7 5v3m7-5v3"/></symbol><symbol id="i-forest" viewBox="0 0 24 24"><path d="m8 3-5 8h3l-4 6h12l-4-6h3zM8 17v4m9-14-4 6h2l-3 5h10l-3-5h2zM17 18v3"/></symbol><symbol id="i-mountain" viewBox="0 0 24 24"><path d="m2 20 8-16 6 12 3-6 4 10zM7 10l3 2 2-2"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q5 4 0 8m3-11q7 7 0 14"/></symbol><symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0 6 6m-6 0 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-fit" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 16v-4m4 4V8m4 8v-6"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="m14 2-9 12h7l-2 8 9-12h-7z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM12 8v8m-4-4h8"/></symbol><symbol id="i-airdrop" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 16 0Z"/><path d="m6 11 6 5 6-5M12 11v5"/><rect x="9" y="16" width="6" height="5" rx="1"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M5 16V8h7v10h7V8"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h.01M16 16h.01M12 12h.01M16 8h.01M8 16h.01" stroke-width="3"/></symbol><symbol id="i-plain" viewBox="0 0 24 24"><path d="M2 18h20M4 13l4-3 4 3 4-5 4 5M7 5v3m7-5v3"/></symbol><symbol id="i-forest" viewBox="0 0 24 24"><path d="m8 3-5 8h3l-4 6h12l-4-6h3zM8 17v4m9-14-4 6h2l-3 5h10l-3-5h2zM17 18v3"/></symbol><symbol id="i-mountain" viewBox="0 0 24 24"><path d="m2 20 8-16 6 12 3-6 4 10zM7 10l3 2 2-2"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q5 4 0 8m3-11q7 7 0 14"/></symbol><symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0 6 6m-6 0 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-fit" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 16v-4m4 4V8m4 8v-6"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
 <symbol id="u-INF" viewBox="0 0 36 24"><rect x="2" y="3" width="32" height="18"/><path d="m2 3 32 18M2 21 34 3"/></symbol><symbol id="u-ARM" viewBox="0 0 36 24"><rect x="2" y="3" width="32" height="18"/><ellipse cx="18" cy="12" rx="10" ry="5"/></symbol><symbol id="u-MOT" viewBox="0 0 36 24"><rect x="2" y="3" width="32" height="18"/><path d="m2 3 32 18M2 21 34 3M10 3v18M26 3v18"/></symbol><symbol id="u-SPG" viewBox="0 0 36 24"><rect x="2" y="3" width="32" height="18"/><circle cx="18" cy="12" r="3" fill="currentColor"/></symbol>
 </defs></svg>
 <section id="screen-setup" class="screen active" aria-label="作戦ブリーフィング"><div class="setup-inner">
-<header class="screen-top"><div class="brand"><span class="brand-mark">ϟ</span> BLITZ COMMAND</div><div class="top-links"><span class="eyebrow build-label">LIVE COMMAND / V6</span><button class="text-btn" data-help>遊び方</button><a class="icon-btn" href="./index.html" download="pocket-blitz.html" aria-label="単一HTML版をダウンロード" title="HTMLをダウンロード"><svg class="icon"><use href="#i-download"/></svg></a></div></header>
+<header class="screen-top"><div class="brand"><span class="brand-mark">ϟ</span> BLITZ COMMAND</div><div class="top-links"><span class="eyebrow build-label">LIVE COMMAND / V7</span><button class="text-btn" data-help>遊び方</button><a class="icon-btn" href="./index.html" download="pocket-blitz.html" aria-label="単一HTML版をダウンロード" title="HTMLをダウンロード"><svg class="icon"><use href="#i-download"/></svg></a></div></header>
 <main class="briefing">
 <div class="intro"><div class="intro-heading"><div class="eyebrow">SET THE PLAN. WATCH IT UNFOLD.</div><h1 class="hero-title">POCKET <span>BLITZ.</span></h1><p class="hero-line">作戦を描け。戦線が動き出す。</p><p class="intro-copy">各隊に目標を託し、動く戦線を見渡す。<br>突破口・補給路・予備の投入を決めよう。</p></div>
 <section class="doctrine-pick"><div class="section-label">01 / 作戦ドクトリン <small>勝ち筋を選ぶ</small></div><div class="doctrine-list" id="doctrine-options">
@@ -59,17 +60,17 @@ dialog{background:#1b292b;color:var(--ink);border:1px solid #59746b;border-radiu
 <section class="records"><span class="records-label">このマップ・難易度・ドクトリンの記録</span><div class="record-values"><div><small>最高作戦評価</small><b id="rec-rank">—</b></div><div><small>最速制圧</small><b id="rec-time">—</b></div><div><small>最高損害交換比</small><b id="rec-kd">—</b></div></div></section>
 </div></section>
 <section id="screen-game" class="screen" aria-label="戦場">
-<header class="battle-header"><div class="battle-brand"><button id="back-setup" class="icon-btn" aria-label="作戦設定へ戻る"><svg class="icon"><use href="#i-back"/></svg></button><div class="brand"><span class="brand-mark">ϟ</span>POCKET BLITZ</div></div><div class="battle-meta"><div class="stat"><small>作戦時間</small><span id="ui-time">D01 · 00:00</span></div><div class="stat cp"><small>指揮ポイント</small><span id="ui-cp">45</span> CP</div><div class="stat desktop-only"><small>敵 / 味方 損失</small><span id="ui-loss">0 / 0</span></div></div></header>
+<header class="battle-header"><div class="battle-brand"><button id="back-setup" class="icon-btn" aria-label="作戦設定へ戻る"><svg class="icon"><use href="#i-back"/></svg></button><div class="brand"><span class="brand-mark">ϟ</span>POCKET BLITZ</div></div><div class="battle-meta"><div class="stat"><small>作戦時間</small><span id="ui-time">☾ D01 · 00:00</span></div><div class="stat cp"><small>指揮ポイント</small><span id="ui-cp">45</span> CP</div><div class="stat desktop-only"><small>敵 / 味方 損失</small><span id="ui-loss">0 / 0</span></div></div></header>
 <nav class="controlbar" aria-label="戦場の操作"><div class="control-left"><span id="phase-chip" class="chip green">指揮中</span><button id="pace-toggle" class="soft-btn" aria-pressed="false">▶ ×1</button><button id="auto-pause" class="soft-btn active" aria-pressed="true" title="首都の危機・複数部隊の補給途絶で自動停止">危機停止 ON</button></div><div class="control-right"><button id="supply-toggle" aria-label="補給線の表示切り替え" class="soft-btn active" aria-pressed="true"><svg class="icon"><use href="#i-route"/></svg><span class="label">補給線</span></button><button id="report-button" aria-label="戦果レポート" class="soft-btn"><svg class="icon"><use href="#i-report"/></svg><span class="label">戦果</span></button><button id="sound-toggle" class="icon-btn" aria-label="効果音を有効にする"><svg class="icon"><use href="#i-muted"/></svg></button><button class="icon-btn" data-help aria-label="遊び方"><svg class="icon"><use href="#i-help"/></svg></button></div></nav>
-<div class="ticker" aria-live="polite"><span class="eyebrow">FIELD REPORT</span><span id="field-message">任務を託し、動く戦線を見渡そう。いつでも指示を変更できます。</span></div>
+<div class="ticker" aria-live="polite"><span class="eyebrow">FIELD REPORT</span><span id="field-message">任務を託し、動く戦線を見渡そう。いつでも指示を変更できます。</span><span id="intel-chip" class="intel-chip" hidden></span></div>
 <div class="war-room"><main class="map-room"><div class="objective-bar"><span class="objective-title" id="mission-text">敵首都を補給下で24時間確保</span><span class="objective-progress"><span id="objective-label">中継拠点</span><span id="objective-lights" style="display:flex;gap:6px"></span></span></div><div id="canvas-wrap"><canvas id="game-canvas" tabindex="0" aria-label="戦場。味方を選択して目的地をタップ。ドラッグで進軍。空白のドラッグや2本指で地図を移動・拡大。"></canvas><div id="paused-label" class="paused-label">PAUSED · 作戦を考える</div><div id="map-hint" class="map-hint">歩兵で正面を押さえ、機甲部隊を側面へ。</div><div class="map-tools"><button id="zoom-out" class="icon-btn" aria-label="縮小"><svg class="icon"><use href="#i-minus"/></svg></button><button id="zoom-in" class="icon-btn" aria-label="拡大"><svg class="icon"><use href="#i-plus"/></svg></button><button id="zoom-fit" class="icon-btn" aria-label="地図全体を表示"><svg class="icon"><use href="#i-fit"/></svg></button></div></div><footer class="map-legend"><div class="group-controls" aria-label="部隊をまとめて選択"><button data-group="NORTH" aria-pressed="false">第1機動隊</button><button data-group="LINE" aria-pressed="false">歩兵・砲兵</button><button data-group="SOUTH" aria-pressed="false">第2機動隊</button><button data-group="RESERVE" aria-pressed="false">予備</button></div><span id="map-orientation" class="desktop-only">自軍：西 / 敵軍：東</span></footer></main>
 <aside class="command-panel" aria-label="部隊コマンド"><section class="unit-section"><div class="panel-heading"><span class="eyebrow">UNIT COMMAND</span><span id="unit-count">11 UNITS</span></div><div class="unit-header"><div id="unit-symbol" class="unit-symbol"></div><div class="unit-name-wrap"><h2 id="unit-name" class="unit-title">第1歩兵師団</h2><div id="unit-sub" class="unit-sub">歩兵 / 平原</div></div></div><div class="unit-status"><span id="unit-status">● 補給良好</span><span id="unit-route">命令待機</span></div><div class="bars"><div><div class="bar-label"><span>組織率</span><b id="unit-org">100%</b></div><div class="bar-track"><div id="org-fill" class="bar-fill"></div></div></div><div><div class="bar-label"><span>兵力</span><b id="unit-men">10,000</b></div><div class="bar-track"><div id="str-fill" class="bar-fill str"></div></div></div></div><div class="unit-controls"><button id="unit-prev" class="soft-btn" aria-label="前の部隊">◀</button><select id="mission-mode" aria-label="部隊の任務"><option value="CAPTURE">制圧</option><option value="FLANK">迂回</option><option value="DEFEND">防衛</option><option value="MANUAL">直接移動</option></select><button id="unit-halt" class="soft-btn">停止</button><button id="posture" class="soft-btn" aria-pressed="false" title="安全優先：組織率30%未満なら退路があると自動後退。強行：崩れるまで継戦。">安全優先</button><button id="waypoint" class="soft-btn btn-waypoint" aria-pressed="false">経由点</button><button id="unit-next" class="soft-btn" aria-label="次の部隊">▶</button></div></section>
-<section class="skill-section"><div class="eyebrow">COMMAND ABILITIES</div><div class="skill-grid"><button id="blitz" class="skill"><span class="skill-name"><svg class="icon"><use href="#i-bolt"/></svg>電撃戦</span><small id="blitz-cost">30 CP</small></button><button id="reinforce" class="skill reinforce"><span class="skill-name"><svg class="icon"><use href="#i-shield"/></svg>緊急増援</span><small id="reinforce-cost">45 CP</small></button></div><p class="skill-caption">電撃戦：36時間、機甲・車両の移動＋65%。<br>拠点確保と包囲殲滅でCPを獲得。</p><button id="roster-mobile" class="soft-btn mobile-only">部隊一覧 / 経由点</button></section>
+<section class="skill-section"><div class="eyebrow">COMMAND ABILITIES</div><div class="skill-grid"><button id="blitz" class="skill"><span class="skill-name"><svg class="icon"><use href="#i-bolt"/></svg>電撃戦</span><small id="blitz-cost">30 CP</small></button><button id="airdrop" class="skill airdrop" title="選択中または孤立中の部隊と隣接味方へ24時間の空輸補給"><span class="skill-name"><svg class="icon"><use href="#i-airdrop"/></svg>緊急空輸</span><small id="airdrop-cost">25 CP</small></button><button id="reinforce" class="skill reinforce"><span class="skill-name"><svg class="icon"><use href="#i-shield"/></svg>緊急増援</span><small id="reinforce-cost">45 CP</small></button></div><p class="skill-caption">電撃戦：機動＋65%・火力＋45%（36h）。<br>緊急空輸：対象と隣接味方へ24時間補給。</p><button id="roster-mobile" class="soft-btn mobile-only">部隊一覧 / 経由点</button></section>
 <section class="roster-section"><div class="roster-head"><span>配備部隊</span><span id="supply-count">11 / 11 補給中</span></div><div id="roster" class="roster-list"></div></section><div class="mini-objective"><strong>指揮官へのヒント</strong><span id="tactical-tip">砲兵を攻撃に加えると、森林や都市の地形防御を無効化できます。</span></div></aside></div>
 <div class="execution-dock"><div class="turn-copy"><strong id="command-title">任務を配備済み</strong><span id="command-detail">目標確保・防衛・回復後の復帰を部隊に任せます。</span></div><button id="undo-order" class="soft-btn" disabled title="一時停止中の指示を1つ戻す">↶ 戻す</button><button id="battle-plan" class="soft-btn">作戦案</button><button id="run-toggle" class="primary">▶ 作戦開始</button></div>
 </section>
-<section id="screen-report" class="screen" aria-label="戦果レポート"><article class="report"><div class="report-top"><span class="eyebrow">AFTER ACTION REPORT</span><span id="report-code" class="chip">OPERATION</span></div><h1 id="report-title">OPERATION COMPLETE</h1><p id="report-subtitle" class="report-subtitle"></p><div class="rank-row"><span id="report-rank" class="rank">S</span><div id="report-feedback" class="rank-feedback"></div></div><div class="kpis"><div class="kpi"><small>作戦経過時間</small><strong id="kpi-time"></strong><span id="kpi-time-detail"></span></div><div class="kpi"><small>損害交換比</small><strong id="kpi-kd"></strong><span id="kpi-loss"></span></div><div class="kpi"><small>包囲殲滅率</small><strong id="kpi-pocket"></strong><span id="kpi-pocket-men"></span></div><div class="kpi"><small>最大ポケット撃破</small><strong id="kpi-max"></strong><span>同じ孤立地域での累計兵力</span></div></div><div id="report-score" class="report-score"></div><div class="report-actions"><button id="report-resume" class="primary">戦場へ戻る <svg class="icon"><use href="#i-arrow"/></svg></button><button id="replay" class="soft-btn">同じ戦場で再戦</button><button id="new-battle" class="soft-btn">新しい作戦へ</button></div><p class="report-footer">同じ作戦コード・設定なら、同じ地形と初期配置で再挑戦できます。</p></article></section>
-<dialog id="help-dialog"><div class="dialog-head"><h2>任務を託し、戦線を読む。</h2><button class="icon-btn" data-close aria-label="閉じる">×</button></div><div class="help-step"><h3>1. 最初に作戦を決める</h3><p>北翼突破・両翼展開・南翼突破から選ぶと、機動隊・歩兵・予備に任務が入ります。「作戦開始」でリアルタイムに進行。時間ごとの強制停止はありません。各隊の任務はいつでも上書きできます。</p></div><div class="help-step"><h3>2. 各隊に目標を託す</h3><p>地図下の隊ボタンを選び、「制圧・迂回・防衛」を選んで目標をタップ。制圧は目標を取り、その周辺を防衛します。迂回は敵のいるマスを避けます。防衛は指定地点の周辺に対応し、遠い敵を追いません。直接移動では細かな経路を自分で指定できます。</p></div><div class="help-step"><h3>3. 判断が必要なときに介入</h3><p>部隊は組織率が下がると安全な場所へ後退し、回復後に元の任務へ復帰します。補給切れなら補給圏への退避を優先。補給路を誰が奪回するか、予備をどこへ送るかは指揮官の判断です。任務にない目標へ勝手に進んだり、CPを自動で使ったりはしません。</p></div><div class="help-step"><h3>動く戦況を見届ける</h3><p>標準速度では1時間が実時間0.7秒。平地の機甲は約8秒、歩兵は約16秒で1マス進みます。×2も選べます。「危機停止」は首都に敵が迫る、または2部隊以上の補給が切れると一時停止します。OFFにもできます。単なる移動完了や日付変更では止まりません。</p></div><div class="help-step"><h3>包囲を決める</h3><p>歩兵で敵の移動を拘束し、機動隊を迂回させ、首都への領地接続を切ります。補給途絶は攻撃・防御・速度を30%へ低下。さらに退路を閉じてORGを0にすると包囲壊滅です。重砲は攻撃参加で地形防御を無効化します。敵首都を補給下で24時間守るか、全敵師団を倒せば勝利です。</p></div><div class="help-step"><h3>考える時間は自分で取れる</h3><p>いつでも一時停止して指示できます。停止中の指示は「戻す」で取り消し可能。進行を再開すると取り消し履歴は確定します。練習モードは敵の現在の予定ルートを表示し、最初の48時間は敵が守備を続けます。予定は敵の次の判断で変わります。</p></div><p class="help-keys"><kbd>Space</kbd> 停止 / 再開　<kbd>Z</kbd> 停止中の指示を戻す　<kbd>X</kbd> 任務解除・停止　<kbd>S</kbd> 補給線<br>Shift＋目標 / 「経由点」：直接移動のルート追加。空白のドラッグで地図移動、2本指で拡大。画面を離れると自動停止します。</p></dialog>
+<section id="screen-report" class="screen" aria-label="戦果レポート"><article class="report"><div class="report-top"><span class="eyebrow">AFTER ACTION REPORT</span><span id="report-code" class="chip">OPERATION</span></div><h1 id="report-title">OPERATION COMPLETE</h1><p id="report-subtitle" class="report-subtitle"></p><div class="rank-row"><span id="report-rank" class="rank">S</span><div id="report-feedback" class="rank-feedback"></div></div><div class="kpis"><div class="kpi"><small>作戦経過時間</small><strong id="kpi-time"></strong><span id="kpi-time-detail"></span></div><div class="kpi"><small>損害交換比</small><strong id="kpi-kd"></strong><span id="kpi-loss"></span></div><div class="kpi"><small>包囲殲滅率</small><strong id="kpi-pocket"></strong><span id="kpi-pocket-men"></span></div><div class="kpi"><small>最大ポケット撃破</small><strong id="kpi-max"></strong><span>同じ孤立地域での累計兵力</span></div></div><div class="report-chart-wrap"><div class="report-chart-head"><span>戦況推移（総兵力）</span><div class="report-chart-legend"><span><i class="dot"></i>自軍</span><span><i class="dot red"></i>敵軍</span></div></div><canvas id="report-chart" aria-label="作戦経過ごとの自軍と敵軍の総兵力推移グラフ"></canvas></div><div id="report-score" class="report-score"></div><div class="report-actions"><button id="report-resume" class="primary">戦場へ戻る <svg class="icon"><use href="#i-arrow"/></svg></button><button id="replay" class="soft-btn">同じ戦場で再戦</button><button id="new-battle" class="soft-btn">新しい作戦へ</button></div><p class="report-footer">同じ作戦コード・設定なら、同じ地形と初期配置で再挑戦できます。</p></article></section>
+<dialog id="help-dialog"><div class="dialog-head"><h2>任務を託し、戦線を読む。</h2><button class="icon-btn" data-close aria-label="閉じる">×</button></div><div class="help-step"><h3>1. 最初に作戦を決める</h3><p>北翼突破・両翼展開・南翼突破から選ぶと、機動隊・歩兵・予備に任務が入ります。「作戦開始」でリアルタイムに進行。時間ごとの強制停止はありません。各隊の任務はいつでも上書きできます。</p></div><div class="help-step"><h3>2. 各隊に目標を託す</h3><p>地図下の隊ボタンを選び、「制圧・迂回・防衛」を選んで目標をタップ。制圧は目標を取り、その周辺を防衛します。迂回は敵のいるマスを避けます。防衛は指定地点の周辺に対応し、遠い敵を追いません。待機中の部隊は自動で塹壕を構築し防御力が最大＋25%上がります。</p></div><div class="help-step"><h3>3. 判断が必要なときに介入</h3><p>部隊は組織率が下がると安全な場所へ後退し、回復後に元の任務へ復帰します。孤立した先遣隊は「緊急空輸（25 CP）」で24時間補給を維持でき、その間に補給路を奪回できます。補給路を誰が奪回するか、予備をどこへ送るかは指揮官の判断です。</p></div><div class="help-step"><h3>動く戦況を見届ける</h3><p>標準速度では1時間が実時間0.7秒。平地の機甲は約8秒、歩兵は約16秒で1マス進みます。×2も選べます。「危機停止」は首都に敵が迫る、または2部隊以上の補給が切れると一時停止します。OFFにもできます。単なる移動完了や日付変更では止まりません。</p></div><div class="help-step"><h3>包囲を決める</h3><p>歩兵で敵の移動を拘束し、機動隊を迂回させ、首都への領地接続を切ります。補給の急所マスにカーソルを合わせると、孤立する敵師団が強調表示されます。補給途絶は攻撃・防御・速度を30%へ低下。重砲は攻撃参加で地形防御を無効化し、塹壕も大きく削ります。敵首都を補給下で24時間守るか、全敵師団を倒せば勝利です。</p></div><div class="help-step"><h3>考える時間は自分で取れる</h3><p>いつでも一時停止して指示できます。停止中の指示は「戻す」で取り消し可能。進行を再開すると取り消し履歴は確定します。練習モードは敵の現在の予定ルートを表示し、最初の48時間は敵が守備を続けます。予定は敵の次の判断で変わります。</p></div><p class="help-keys"><kbd>Space</kbd> 停止 / 再開　<kbd>Z</kbd> 停止中の指示を戻す　<kbd>X</kbd> 任務解除・停止　<kbd>S</kbd> 補給線<br>Shift＋目標 / 「経由点」：直接移動のルート追加。空白のドラッグで地図移動、2本指で拡大。画面を離れると自動停止します。</p></dialog>
 <dialog id="plan-dialog"><div class="dialog-head"><h2>主攻を決める</h2><button class="icon-btn" data-close aria-label="閉じる">×</button></div><p class="tiny muted">選ぶと全部隊の任務を更新します。各隊の目標は、あとから個別に変えられます。</p><div class="plan-cards"><button data-live-plan="NORTH"><b>北翼突破</b><small>第1機動隊は敵の背後へ迂回。第2は南の拠点、歩兵は中央、予備は補給路を守る。</small></button><button data-live-plan="BALANCED"><b>両翼展開</b><small>機動隊で両翼の中継拠点を確保。戦況を見て、どちらを主攻にするか決める。</small></button><button data-live-plan="SOUTH"><b>南翼突破</b><small>第2機動隊は敵の背後へ迂回。第1は北の拠点、歩兵は中央、予備は補給路を守る。</small></button></div></dialog>
 <dialog id="roster-dialog"><div class="dialog-head"><h2>配備部隊</h2><button class="icon-btn" data-close aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button></div><button id="mobile-waypoint" class="soft-btn" aria-pressed="false" style="width:100%;margin-bottom:14px">経由点を追加：OFF</button><div id="mobile-roster" class="roster-list"></div></dialog>
 <div id="toast" class="toast" role="status"></div>
@@ -118,9 +119,18 @@ const PocketBlitz = (() => {
   const unitAt=(s,h)=>s.units.find(u=>loc(u)===h.id);
   const unitById=(s,n)=>s.units.find(u=>u.id===n);
   function addEvent(s,text,type='info',cellId=null,team=null){s.events.push({seq:++s.eventSeq,tick:s.tick,text,type,cell:cellId,team});if(s.events.length>60)s.events.shift();}
+  const ENTRENCH_MAX_DEF=.25,AIRDROP_HOURS=24;
   function makeUnit(s,team,type,h,name){
-    const u={id:s.nextUid++,team,type,name,c:h.c,r:h.r,str:100,org:100,path:[],move:0,attack:null,pinned:false,supplied:true,cutHours:0,pocket:0,rest:0,wait:0,group:'RESERVE',posture:'SAFE',mission:null,recovering:false};
+    const u={id:s.nextUid++,team,type,name,c:h.c,r:h.r,str:100,org:100,path:[],move:0,attack:null,pinned:false,supplied:true,cutHours:0,pocket:0,rest:0,wait:0,group:'RESERVE',posture:'SAFE',mission:null,recovering:false,entrench:0,airdrop:0};
     s.units.push(u);s.received[team]+=U[type].men;return u;
+  }
+  function recordHistory(s){
+    const last=s.history[s.history.length-1];
+    if(last&&last.tick===s.tick)s.history.pop();
+    const men=t=>Math.round(s.units.filter(u=>u.team===t).reduce((n,u)=>n+U[u.type].men*u.str/100,0));
+    const relays=t=>s.cells.filter(h=>h.relay&&h.owner===t&&h.supply[t]).length;
+    s.history.push({tick:s.tick,allyMen:men('ALLY'),enemyMen:men('ENEMY'),allyRelays:relays('ALLY'),enemyRelays:relays('ENEMY'),pocket:Math.round(s.kpi.pocket)});
+    if(s.history.length>120)s.history.shift();
   }
   function flood(s,team,blocked=-1,ignoreOwner=false){
     const start=s.cells[home(team)],seen=new Set();
@@ -131,7 +141,7 @@ const PocketBlitz = (() => {
   }
   function scenario(config){
     const cfg={map:MAPS[config.map]?config.map:'PLAINS',doc:DOCS[config.doc]?config.doc:'BLITZ',ai:['GUIDED','NORMAL','MASTER'].includes(config.ai)?config.ai:'GUIDED',plan:PLANS[config.plan]?config.plan:'BALANCED',seed:String(config.seed||'BLITZ').slice(0,24)};
-    const rng=random(hash(cfg.seed+'|'+cfg.map)),s={version:6,config:cfg,cells:[],grid:[],units:[],tick:0,cp:{ALLY:45,ENEMY:45},blitz:{ALLY:0,ENEMY:0},reinf:{ALLY:0,ENEMY:0},lastReinf:{ALLY:-100,ENEMY:-100},nextUid:1,nextPocket:1,pockets:{},received:{ALLY:0,ENEMY:0},loss:{ALLY:0,ENEMY:0},kpi:{combat:0,pocket:0,maxPocket:0,shattered:0},awards:[],events:[],eventSeq:0,finished:false,winner:null,reason:'',holds:{ALLY:0,ENEMY:0},edges:{ALLY:[],ENEMY:[]},bubbles:[],markers:[],revision:0,cache:{},aiMessage:'',missions:[],nextMission:1,command:{aiPlans:0,nextAI:12,nextMission:6,autoPause:true,pauseRequest:null,capitalAlert:false,cutIds:[],alertCooldown:-100}};
+    const rng=random(hash(cfg.seed+'|'+cfg.map)),s={version:7,config:cfg,cells:[],grid:[],units:[],tick:0,cp:{ALLY:45,ENEMY:45},blitz:{ALLY:0,ENEMY:0},reinf:{ALLY:0,ENEMY:0},lastReinf:{ALLY:-100,ENEMY:-100},nextUid:1,nextPocket:1,pockets:{},received:{ALLY:0,ENEMY:0},loss:{ALLY:0,ENEMY:0},kpi:{combat:0,pocket:0,maxPocket:0,shattered:0},awards:[],events:[],eventSeq:0,finished:false,winner:null,reason:'',holds:{ALLY:0,ENEMY:0},edges:{ALLY:[],ENEMY:[]},bubbles:[],markers:[],revision:0,cache:{},aiMessage:'',missions:[],nextMission:1,history:[],command:{aiPlans:0,nextAI:12,nextMission:6,autoPause:true,pauseRequest:null,capitalAlert:false,cutIds:[],alertCooldown:-100}};
     for(let r=0;r<ROWS;r++){
       const row=[];
       for(let c=0;c<COLS;c++){
@@ -190,6 +200,7 @@ const PocketBlitz = (() => {
     refreshSupply(s,false);
     if(s.units.some(u=>!u.supplied))throw Error('Initial supply invariant failed');
     applyBattlePlan(s,cfg.plan);
+    recordHistory(s);
     addEvent(s,'作戦案を配備済み。進行中も任務を変更できます。部隊は目標の確保・防衛を続けます。','info');
     return s;
   }
@@ -223,7 +234,7 @@ const PocketBlitz = (() => {
       }
       const edges=new Map();
       for(const u of s.units.filter(u=>u.team===team)){
-        let h=s.cells[loc(u)];const was=u.supplied;u.supplied=h.supply[team];
+        let h=s.cells[loc(u)];const was=u.supplied;u.supplied=h.supply[team]||u.airdrop>0;
         if(was&&!u.supplied&&notify)addEvent(s,`${u.name}の補給途絶。攻撃・防御・移動が30%に低下。`,'cut',h.id);
         if(!was&&u.supplied&&notify)addEvent(s,`${u.name}の補給が回復。`,'supply',h.id);
         if(u.supplied){u.cutHours=0;u.pocket=0;}
@@ -400,7 +411,7 @@ const PocketBlitz = (() => {
     const siege=participants.some(u=>u.type==='SPG'),directions=new Set(participants.map(u=>u.path.at(-1)===targetId&&u.path.length>1?u.path.at(-2):loc(u))).size;
     const power=participants.reduce((n,u)=>n+attackPower(s,u,h),0)*(1+Math.max(0,directions-1)*(s.config.doc==='FIREPOWER'?.38:.3));
     const ratio=power/Math.max(2,defensePower(s,d,siege)),label=ratio>=1.4?'優勢':ratio>=.85?'拮抗':'不利';
-    const reason=!siege&&T[h.terrain].def>0?'重砲を加えると地形防御を無効化。':participants.some(u=>!u.supplied)?'補給回復を優先。':participants.length===1?'別方向からもう1個師団を加えると有利。':'敵の移動・到着時刻で結果は変わります。';
+    const reason=!siege&&T[h.terrain].def>0?'重砲を加えると地形防御を無効化。':!siege&&(d.entrench||0)>=40?'敵は塹壕化済み。重砲支援か補給遮断が有効。':participants.some(u=>!u.supplied)?'補給回復を優先。':participants.length===1?'別方向からもう1個師団を加えると有利。':'敵の移動・到着時刻で結果は変わります。';
     return{ratio,label,reason,count:participants.length};
   }
   function safeWithdrawal(s){
@@ -408,8 +419,8 @@ const PocketBlitz = (() => {
     for(const u of candidates){
       const cap=s.cells[home(u.team)],safe=neighbors(s,s.cells[loc(u)]).filter(h=>pass(h)&&h.owner===u.team&&h.supply[u.team]&&!unitAt(s,h));
       safe.sort((a,b)=>distance(a,cap)-distance(b,cap)||a.id-b.id);
-      if(!safe.length)continue;const old=loc(u);u.c=safe[0].c;u.r=safe[0].r;u.rest=8;u.recovering=true;halt(s,u.id,false);
-      addEvent(s,`${u.name}は安全優先で後退。命令を解除し、再編成。`,'withdraw',old,u.team);
+      if(!safe.length)continue;const old=loc(u);u.c=safe[0].c;u.r=safe[0].r;u.rest=8;u.recovering=true;u.entrench=0;halt(s,u.id,false);
+      addEvent(s,`${u.name}は安全優先で一時後退。8時間の再編成後に任務へ復帰。`,'withdraw',old,u.team);
     }
     intentions(s);
   }
@@ -432,7 +443,7 @@ const PocketBlitz = (() => {
     }
     if(h.capitalFor)addEvent(s,`${u.team==='ALLY'?'敵':'自軍'}首都を占領。補給下の部隊で24時間確保すると作戦決着。`,'capital',h.id);
   }
-  function relocate(s,u,h){u.c=h.c;u.r=h.r;u.move=0;u.wait=0;if(u.path[0]===h.id)u.path.shift();capture(s,u,h);}
+  function relocate(s,u,h){u.c=h.c;u.r=h.r;u.move=0;u.wait=0;u.entrench=0;if(u.path[0]===h.id)u.path.shift();capture(s,u,h);}
   function moveUnits(s){
     const moved=new Set(),sorted=[...s.units].sort((a,b)=>hash(s.tick+':'+a.id)-hash(s.tick+':'+b.id));
     for(const u of sorted){
@@ -464,7 +475,11 @@ const PocketBlitz = (() => {
     if(s.config.doc==='INFILTRATION'&&night&&['INF','MOT'].includes(u.type))atk*=1.12;
     return atk;
   }
-  function defensePower(s,u,hasSiege=false){return U[u.type].def*(u.str/100)*(1+(hasSiege?0:T[s.cells[loc(u)].terrain].def))*(u.supplied?1:.3);}
+  function defensePower(s,u,hasSiege=false){
+    const terrainDef=hasSiege?0:T[s.cells[loc(u)].terrain].def;
+    const entrenchDef=((u.entrench||0)/100)*ENTRENCH_MAX_DEF*(hasSiege?.4:1);
+    return U[u.type].def*(u.str/100)*(1+terrainDef+entrenchDef)*(u.supplied?1:.3);
+  }
   function loseMen(s,u,pct,pocket=false){
     const actual=Math.min(u.str,Math.max(0,pct)),men=actual/100*U[u.type].men;u.str=Math.max(0,u.str-actual);s.loss[u.team]+=men;
     if(u.team==='ENEMY'){if(pocket)s.kpi.pocket+=men;else s.kpi.combat+=men;}
@@ -495,7 +510,7 @@ const PocketBlitz = (() => {
       for(const a of aa){const brk=U[a.type].brk*(s.config.doc==='BLITZ'&&a.type==='ARM'?1.25:1);add(a,atkLoss*18/brk,atkLoss*.095);}
       const meanOrg=aa.reduce((v,a)=>v+a.org,0)/aa.length;
       const score=clamp(Math.round(50+Math.atan(ratio*meanOrg/Math.max(12,d.org)-1)*31),1,99);
-      bubbleList.push({target:h.id,from:aa.map(loc),value:aa[0].team==='ALLY'?score:100-score});
+      bubbleList.push({target:h.id,from:aa.map(loc),value:aa[0].team==='ALLY'?score:100-score,siege,attackerTeam:aa[0].team});
       advance.push({target:h.id,defender:did,attackers:aa.map(u=>u.id)});
     }
     s.bubbles=bubbleList;
@@ -510,7 +525,7 @@ const PocketBlitz = (() => {
         const risk=h=>(h.supply[u.team]?0:20)+neighbors(s,h).filter(n=>{const v=unitAt(s,n);return v&&v.team!==u.team;}).length*3+distance(h,cap);
         return risk(a)-risk(b)||a.id-b.id;
       });
-      if(u.str>0&&candidates.length){u.c=candidates[0].c;u.r=candidates[0].r;u.org=23;u.rest=8;u.recovering=true;halt(s,u.id,false);addEvent(s,`${u.name}が後退。8時間の再編成。`,'retreat',old);}
+      if(u.str>0&&candidates.length){u.c=candidates[0].c;u.r=candidates[0].r;u.org=23;u.rest=8;u.recovering=true;u.entrench=0;halt(s,u.id,false);addEvent(s,`${u.name}が後退。8時間の再編成。`,'retreat',old);}
       else destroy(s,u,!u.supplied&&u.str>0);
       vacated.add(old);
     }
@@ -524,7 +539,7 @@ const PocketBlitz = (() => {
     // Remove vanished/moved defender references immediately, even when the game is paused after this tick.
     intentions(s);
   }
-  function costs(s){return{blitz:s.config.doc==='BLITZ'?30:40,reinforce:s.config.doc==='INFILTRATION'?30:45};}
+  function costs(s){return{blitz:s.config.doc==='BLITZ'?30:40,reinforce:s.config.doc==='INFILTRATION'?30:45,airdrop:25};}
   function blitz(s,team='ALLY'){
     const cost=costs(s).blitz;if(s.finished||s.cp[team]<cost||s.blitz[team]>0)return false;
     s.cp[team]-=cost;s.blitz[team]=36;addEvent(s,`${team==='ALLY'?'自軍':'敵軍'}の電撃戦発動。機動部隊の速度＋65%、非歩兵の攻撃＋45%。`,'blitz');return true;
@@ -537,6 +552,24 @@ const PocketBlitz = (() => {
     const n=++s.reinf[team],type=n%2?'MOT':'SPG';s.cp[team]-=cost;s.lastReinf[team]=s.tick;
     const u=makeUnit(s,team,type,h,`${team==='ENEMY'?'敵':''}増援第${n}${U[type].name}`);u.org=85;if(team==='ALLY')assignMission(s,[u.id],'DEFEND',home('ALLY'));
     refreshSupply(s);addEvent(s,`${u.name}が到着。`,'reinforce',h.id);return{ok:true,unit:u.id};
+  }
+  function airdropSupply(s,uid=null,team='ALLY'){
+    const cap=s.cells[home(team)],cost=costs(s).airdrop;
+    if(s.finished||s.cp[team]<cost||cap.owner!==team)return{ok:false,reason:'CPが不足しているか、首都を失っています。'};
+    const ours=s.units.filter(u=>u.team===team);
+    let target=uid?unitById(s,uid):null;
+    if(!target||target.team!==team){
+      const cut=ours.filter(u=>!u.supplied).sort((a,b)=>a.org-b.org||a.id-b.id);
+      target=cut[0]||ours[0];
+    }
+    if(!target)return{ok:false,reason:'空輸先の部隊がありません。'};
+    if(target.airdrop>=18)return{ok:false,reason:'この部隊はすでに空輸補給を受けています。'};
+    s.cp[team]-=cost;
+    const recipients=ours.filter(x=>x.id===target.id||(distance(x,target)<=1&&(!x.supplied||x.airdrop<18)));
+    for(const x of recipients)x.airdrop=AIRDROP_HOURS;
+    refreshSupply(s,false);
+    addEvent(s,`${target.name}${recipients.length>1?`ほか${recipients.length}部隊`:''}へ緊急空輸補給（${AIRDROP_HOURS}時間）。`,'airdrop',loc(target),team);
+    return{ok:true,count:recipients.length,unit:target.id};
   }
   function ai(s,team='ENEMY',difficulty=s.config.ai){
     if(s.finished)return;
@@ -606,12 +639,14 @@ const PocketBlitz = (() => {
       if(targets[0]&&targets[0].value>-12)issue(u,targets[0].h);
     }
     if(master&&s.tick>=60){
-      if(s.cp[team]>=65&&s.tick-s.lastReinf[team]>90&&ours.length<13)reinforcement(s,team);
+      const isolated=ours.filter(u=>!u.supplied&&u.airdrop<=0&&(['ARM','SPG'].includes(u.type)||ours.filter(x=>!x.supplied&&distance(x,u)<=1).length>=2)).sort((a,b)=>a.org-b.org||a.id-b.id);
+      if(isolated.length&&s.cp[team]>=55)airdropSupply(s,isolated[0].id,team);
+      else if(s.cp[team]>=65&&s.tick-s.lastReinf[team]>90&&ours.length<13)reinforcement(s,team);
       else if(s.cp[team]>=70&&ours.filter(u=>['ARM','MOT'].includes(u.type)&&u.path.length>1&&u.supplied).length>=2)blitz(s,team);
     }
     if(team==='ENEMY'&&!s.markers.length)s.aiMessage=master?'敵は機動予備を動かし、補給路の隙を探っています。':'敵は拠点を押さえながら、前線の弱い場所へ移動しています。';
   }
-  function finish(s,winner,reason){s.finished=true;s.winner=winner;s.reason=reason;addEvent(s,reason,'finish');}
+  function finish(s,winner,reason){s.finished=true;s.winner=winner;s.reason=reason;recordHistory(s);addEvent(s,reason,'finish');}
   function checkVictory(s){
     if(s.finished)return;
     const counts=Object.fromEntries(TEAMS.map(t=>[t,s.units.filter(u=>u.team===t).length]));
@@ -636,10 +671,17 @@ const PocketBlitz = (() => {
     intentions(s);
     for(const u of s.units){
       if(u.rest>0)u.rest--;
-      if(u.supplied){if(!u.attack&&!u.pinned)u.org=Math.min(100,u.org+(T[s.cells[loc(u)].terrain].def>=.4?2.1:1.4));}
-      else{u.cutHours++;u.org=Math.max(2,u.org-1.3);if(u.cutHours>6)loseMen(s,u,Math.min(.1,Math.max(0,u.str-5)));}
+      if(u.airdrop>0)u.airdrop--;
+      if(u.supplied){
+        if(!u.attack&&!u.pinned){
+          u.org=Math.min(100,u.org+(T[s.cells[loc(u)].terrain].def>=.4?2.1:1.4));
+          if(u.move===0&&u.rest<=0){const rate=u.type==='INF'?4.5:u.type==='ARM'?2:3;u.entrench=Math.min(100,(u.entrench||0)+rate);}
+        }
+      }else{u.cutHours++;u.org=Math.max(2,u.org-1.3);if(u.cutHours>6)loseMen(s,u,Math.min(.1,Math.max(0,u.str-5)));}
+      if(u.move>0||u.attack)u.entrench=Math.max(0,(u.entrench||0)-15);
     }
     moveUnits(s);refreshSupply(s);resolve(s,intentions(s));safeWithdrawal(s);refreshSupply(s);
+    if(s.tick%12===0)recordHistory(s);
     checkVictory(s);checkAlerts(s);
   }
   function checkAlerts(s){
@@ -648,7 +690,7 @@ const PocketBlitz = (() => {
     const cut=s.units.filter(u=>u.team==='ALLY'&&!u.supplied).map(u=>u.id),newCuts=cut.filter(n=>!c.cutIds.includes(n));
     let reason=null;
     if(danger&&!c.capitalAlert)reason='首都に敵が接近。予備隊の投入先を判断してください。';
-    else if(newCuts.length&&cut.length>=2&&s.tick-c.alertCooldown>=12)reason=`${cut.length}部隊の補給が途絶。通路の奪回か後退を判断してください。`;
+    else if(newCuts.length&&cut.length>=2&&s.tick-c.alertCooldown>=12)reason=`${cut.length}部隊の補給が途絶。通路の奪回・後退・緊急空輸を判断してください。`;
     c.capitalAlert=danger;c.cutIds=cut;
     if(reason){c.alertCooldown=s.tick;addEvent(s,reason,'alert');if(c.autoPause)c.pauseRequest=reason;}
   }
@@ -659,12 +701,12 @@ const PocketBlitz = (() => {
     return{kd,pocket,killed,loss,score,speedScore,kdScore,pocketScore,rank:!s.finished?'—':s.winner==='ALLY'?(score>=80?'S':score>=55?'A':'B'):s.winner==='DRAW'?'B':'C'};
   }
   function serialize(s){
-    return JSON.stringify({version:6,missions:s.missions,nextMission:s.nextMission,command:s.command,config:s.config,units:s.units,owners:s.cells.map(h=>h.owner),tick:s.tick,cp:s.cp,blitz:s.blitz,reinf:s.reinf,lastReinf:s.lastReinf,nextUid:s.nextUid,nextPocket:s.nextPocket,pockets:s.pockets,received:s.received,loss:s.loss,kpi:s.kpi,awards:s.awards,events:s.events,eventSeq:s.eventSeq,finished:s.finished,winner:s.winner,reason:s.reason,holds:s.holds,aiMessage:s.aiMessage,markers:s.markers});
+    return JSON.stringify({version:7,missions:s.missions,nextMission:s.nextMission,command:s.command,config:s.config,units:s.units,owners:s.cells.map(h=>h.owner),tick:s.tick,cp:s.cp,blitz:s.blitz,reinf:s.reinf,lastReinf:s.lastReinf,nextUid:s.nextUid,nextPocket:s.nextPocket,pockets:s.pockets,received:s.received,loss:s.loss,kpi:s.kpi,awards:s.awards,events:s.events,eventSeq:s.eventSeq,finished:s.finished,winner:s.winner,reason:s.reason,holds:s.holds,aiMessage:s.aiMessage,markers:s.markers,history:s.history});
   }
   function restore(raw){
-    const data=JSON.parse(raw);if(![4,5,6].includes(data.version)||!data.config||!Array.isArray(data.units)||!Array.isArray(data.owners)||data.owners.length!==COLS*ROWS)throw Error('Invalid save');
+    const data=JSON.parse(raw);if(![4,5,6,7].includes(data.version)||!data.config||!Array.isArray(data.units)||!Array.isArray(data.owners)||data.owners.length!==COLS*ROWS)throw Error('Invalid save');
     const s=scenario(data.config);
-    const keys=['units','tick','cp','blitz','reinf','lastReinf','nextUid','nextPocket','pockets','received','loss','kpi','awards','events','eventSeq','finished','winner','reason','holds','missions','nextMission','command','aiMessage','markers'];
+    const keys=['units','tick','cp','blitz','reinf','lastReinf','nextUid','nextPocket','pockets','received','loss','kpi','awards','events','eventSeq','finished','winner','reason','holds','missions','nextMission','command','aiMessage','markers','history'];
     for(const key of keys)if(data[key]!==undefined)s[key]=data[key];
     const occupied=new Set(),uids=new Set();
     for(const u of s.units){
@@ -672,6 +714,8 @@ const PocketBlitz = (() => {
       if(!U[u.type]||!TEAMS.includes(u.team)||!pass(h)||occupied.has(h.id)||uids.has(u.id)||!Number.isFinite(u.org)||!Number.isFinite(u.str)||u.org<0||u.org>100||u.str<=0||u.str>100||!Array.isArray(u.path))throw Error('Invalid unit in save');
       occupied.add(h.id);uids.add(u.id);let from=h;
       u.posture=['SAFE','PRESS'].includes(u.posture)?u.posture:'SAFE';
+      u.entrench=Number.isFinite(u.entrench)?clamp(u.entrench,0,100):0;
+      u.airdrop=Number.isFinite(u.airdrop)?clamp(Math.round(u.airdrop),0,AIRDROP_HOURS):0;
       if(!GROUPS[u.group])u.group=u.name.includes('首都')?'HQ':['INF','SPG'].includes(u.type)?'LINE':u.r<3?'NORTH':u.r>5?'SOUTH':'RESERVE';
       for(const cellId of u.path){const to=s.cells[cellId];if(!pass(to)||distance(from,to)!==1)throw Error('Invalid route');from=to;}
     }
@@ -681,13 +725,14 @@ const PocketBlitz = (() => {
       s.missions=[];s.nextMission=1;s.command={aiPlans:0,nextAI:s.tick+12,nextMission:s.tick+6,autoPause:true,pauseRequest:null,capitalAlert:false,cutIds:[],alertCooldown:-100};
       for(const u of s.units){u.mission=null;u.recovering=false;if(u.team==='ALLY'&&!u.path.length)assignMission(s,[u.id],'DEFEND',loc(u));}
     }
+    if(!Array.isArray(s.history)||!s.history.length){s.history=[];recordHistory(s);}
     if(!Array.isArray(s.missions)||!s.command||!Number.isFinite(s.command.nextAI)||!Number.isFinite(s.command.nextMission)||typeof s.command.autoPause!=='boolean'||!Array.isArray(s.command.cutIds))throw Error('Invalid command state');
     const mids=new Set();
     for(const m of s.missions){if(!MISSION_TYPES[m.kind]||!pass(s.cells[m.target])||!Array.isArray(m.uids)||mids.has(m.id))throw Error('Invalid mission');mids.add(m.id);}
     for(const u of s.units){if(u.mission&&!s.missions.some(m=>m.id===u.mission&&m.uids.includes(u.id)))throw Error('Invalid mission reference');u.recovering=!!u.recovering;}
     refreshSupply(s,false);intentions(s);return s;
   }
-  return{COLS,ROWS,R,DX,W,H,CAPTURE_HOURS,GROUPS,MISSION_TYPES,PLANS,T,U,MAPS,DOCS,TEAMS,id,at,home,loc,pos,mirror,pass,clamp,hash,random,shuffled,neighbors,distance,unitAt,unitById,scenario,findPath,refreshSupply,criticalTiles,order,groupOrder,forecast,halt,speed,attackPower,defensePower,step,assignMission,updateMissions,applyBattlePlan,detachMission,checkAlerts,ai,costs,blitz,reinforcement,report,serialize,restore,checkVictory,intentions,resolve,loseMen,safeWithdrawal};
+  return{COLS,ROWS,R,DX,W,H,CAPTURE_HOURS,ENTRENCH_MAX_DEF,AIRDROP_HOURS,GROUPS,MISSION_TYPES,PLANS,T,U,MAPS,DOCS,TEAMS,id,at,home,loc,pos,mirror,pass,clamp,hash,random,shuffled,neighbors,distance,unitAt,unitById,scenario,findPath,refreshSupply,criticalTiles,order,groupOrder,forecast,halt,speed,attackPower,defensePower,step,assignMission,updateMissions,applyBattlePlan,detachMission,checkAlerts,ai,costs,blitz,reinforcement,airdropSupply,report,serialize,restore,checkVictory,intentions,resolve,loseMen,safeWithdrawal};
 })();
 globalThis.PocketBlitz=PocketBlitz;
 </script>
@@ -707,11 +752,11 @@ globalThis.PocketBlitz=PocketBlitz;
   let records={},recorded=false,saveWarning=false,setupFrame=0;
   const canvas=$('game-canvas'),ctx=canvas.getContext('2d'),pCanvas=$('preview-canvas'),pCtx=pCanvas.getContext('2d');
   function newSeed(){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0].toString(36).toUpperCase().padStart(7,'0');}catch{return Math.floor(Math.random()*1e9).toString(36).toUpperCase();}}
-  try{records=JSON.parse(localStorage.getItem('pb_records_v6')||'{}')||{};muted=localStorage.getItem('pb_sound_v4')!=='on';const raw=localStorage.getItem('pb_operation_v6')||localStorage.getItem('pb_operation_v5')||localStorage.getItem('pb_operation_v4');if(raw){const saved=B.restore(raw);if(!saved.finished)storedSave=B.serialize(saved);}}catch{storedSave=null;records={};}
+  try{records=JSON.parse(localStorage.getItem('pb_records_v6')||'{}')||{};muted=localStorage.getItem('pb_sound_v4')!=='on';const raw=localStorage.getItem('pb_operation_v7')||localStorage.getItem('pb_operation_v6')||localStorage.getItem('pb_operation_v5')||localStorage.getItem('pb_operation_v4');if(raw){const saved=B.restore(raw);if(!saved.finished)storedSave=B.serialize(saved);}}catch{storedSave=null;records={};}
   function toast(msg){$('toast').textContent=msg;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2600);}
   function save(){
     if(!game)return;
-    try{localStorage.setItem('pb_operation_v6',B.serialize(game));storedSave=game.finished?null:B.serialize(game);saveAt=game.tick;}
+    try{localStorage.setItem('pb_operation_v7',B.serialize(game));storedSave=game.finished?null:B.serialize(game);saveAt=game.tick;}
     catch{if(!saveWarning){saveWarning=true;toast('このブラウザでは作戦を保存できません。現在の画面では遊べます。');}}
   }
   function sound(type='select'){
@@ -720,7 +765,7 @@ globalThis.PocketBlitz=PocketBlitz;
       const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
       audio=audio||new C();if(audio.state==='suspended')audio.resume().catch(()=>{});
       const osc=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;
-      const values={select:[620,750,.055,.025],order:[380,580,.09,.035],cut:[340,180,.22,.035],pocket:[110,45,.3,.065],blitz:[180,690,.3,.04],capture:[440,880,.18,.035]};
+      const values={select:[620,750,.055,.025],order:[380,580,.09,.035],cut:[340,180,.22,.035],pocket:[110,45,.3,.065],blitz:[180,690,.3,.04],capture:[440,880,.18,.035],airdrop:[520,780,.22,.04]};
       const [from,to,duration,volume]=values[type]||values.select;
       osc.type=type==='pocket'?'triangle':'sine';osc.frequency.setValueAtTime(from,now);osc.frequency.exponentialRampToValueAtTime(to,now+duration);
       gain.gain.setValueAtTime(volume,now);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(gain);gain.connect(audio.destination);osc.onended=()=>{osc.disconnect();gain.disconnect();};osc.start(now);osc.stop(now+duration);
@@ -796,37 +841,53 @@ globalThis.PocketBlitz=PocketBlitz;
   function processEvents(){
     if(!game)return;const fresh=game.events.filter(e=>e.seq>lastEvent);if(!fresh.length)return;
     lastEvent=fresh.at(-1).seq;
-    const important=[...fresh].reverse().find(e=>['pocket','cut','capital','blitz','capture','reinforce','finish'].includes(e.type))||fresh.at(-1);
+    const important=[...fresh].reverse().find(e=>['pocket','cut','capital','blitz','airdrop','capture','reinforce','finish'].includes(e.type))||fresh.at(-1);
     $('field-message').textContent=important.text;
     for(const e of fresh){
-      if(['pocket','cut','capture','blitz'].includes(e.type))sound(e.type);
+      if(['pocket','cut','capture','blitz','airdrop'].includes(e.type))sound(e.type);
       if(e.cell===null)continue;const p=B.pos(game.cells[e.cell]);
-      if(['pocket','capture','cut','retreat','withdraw'].includes(e.type))texts.push({...p,age:0,life:e.type==='pocket'?2100:1300,text:{pocket:'POCKET CLOSED',capture:'+8 CP',cut:'SUPPLY CUT',retreat:'RETREAT',withdraw:'SAFE RETREAT'}[e.type],color:e.type==='cut'?COLORS.ENEMY:COLORS.NEUTRAL});
+      if(['pocket','capture','cut','retreat','withdraw','airdrop'].includes(e.type))texts.push({...p,age:0,life:e.type==='pocket'?2100:1400,text:{pocket:'POCKET CLOSED',capture:'+8 CP',cut:'SUPPLY CUT',retreat:'RETREAT',withdraw:'SAFE RETREAT',airdrop:'AIRDROP +24h'}[e.type],color:e.type==='cut'?COLORS.ENEMY:e.type==='airdrop'?'#a5cc85':COLORS.NEUTRAL});
       if(e.type==='pocket'&&!reducedMotion){for(let i=0;i<26;i++){const angle=Math.random()*Math.PI*2,v=22+Math.random()*60;particles.push({...p,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,age:0,life:500+Math.random()*600});}}
     }
   }
   function fillRoster(container,allies){
     const existing=new Map([...container.children].map(el=>[Number(el.dataset.unit),el]));
-    for(const u of allies){let btn=existing.get(u.id);if(!btn){btn=document.createElement('button');btn.className='roster-unit';btn.dataset.unit=u.id;btn.innerHTML=icon('u-'+u.type)+'<span class="name"></span><span class="roster-org"></span>';container.append(btn);}existing.delete(u.id);btn.classList.toggle('selected',selectedMember(u));btn.classList.toggle('cut',!u.supplied);btn.setAttribute('aria-pressed',String(selectedMember(u)));btn.querySelector('.name').textContent=u.name;btn.querySelector('.roster-org').textContent=u.supplied?Math.round(u.org)+'%':'補給切れ';}
+    for(const u of allies){let btn=existing.get(u.id);if(!btn){btn=document.createElement('button');btn.className='roster-unit';btn.dataset.unit=u.id;btn.innerHTML=icon('u-'+u.type)+'<span class="name"></span><span class="roster-org"></span>';container.append(btn);}existing.delete(u.id);btn.classList.toggle('selected',selectedMember(u));btn.classList.toggle('cut',!u.supplied);btn.setAttribute('aria-pressed',String(selectedMember(u)));btn.querySelector('.name').textContent=u.name;btn.querySelector('.roster-org').textContent=!u.supplied?'補給切れ':u.airdrop>0?`空輸${u.airdrop}h`:Math.round(u.org)+'%';}
     for(const el of existing.values())el.remove();
+  }
+  function airdropTarget(s){
+    const members=selectedUnits();
+    const cutMember=members.find(x=>!x.supplied&&x.airdrop<18);
+    if(cutMember)return cutMember;
+    const anyCut=s.units.filter(x=>x.team==='ALLY'&&!x.supplied&&x.airdrop<18).sort((a,b)=>a.org-b.org||a.id-b.id)[0];
+    if(anyCut)return anyCut;
+    const sel=B.unitById(s,selected);
+    return sel&&sel.team==='ALLY'&&sel.airdrop<18?sel:null;
   }
   function updateUI(){
     if(!game)return;const s=game,allies=s.units.filter(u=>u.team==='ALLY');if(selectedGroup&&!selectedUnits().length)selectedGroup=null;if(!B.unitById(s,selected))selected=(selectedGroup?selectedUnits()[0]:allies[0])?.id||null;const u=B.unitById(s,selected),locked=s.finished;
-    $('ui-time').textContent=`D${String(Math.floor(s.tick/24)+1).padStart(2,'0')} · ${String(s.tick%24).padStart(2,'0')}:00`;
+    const hour=s.tick%24,night=hour<6||hour>=20;
+    $('ui-time').textContent=`${night?'☾':'☀'} D${String(Math.floor(s.tick/24)+1).padStart(2,'0')} · ${String(hour).padStart(2,'0')}:00`;
     $('ui-cp').textContent=s.cp.ALLY;$('ui-loss').textContent=format(s.loss.ENEMY)+' / '+format(s.loss.ALLY);$('unit-count').textContent=allies.length+' UNITS';$('supply-count').textContent=allies.filter(u=>u.supplied).length+' / '+allies.length+' 補給中';
     const cost=B.costs(s);$('blitz-cost').textContent=s.blitz.ALLY>0?s.blitz.ALLY+'h':cost.blitz+' CP';$('blitz').disabled=locked||s.cp.ALLY<cost.blitz||s.blitz.ALLY>0;
     const cap=s.cells[B.home('ALLY')],spawnSpace=[cap,...B.neighbors(s,cap)].some(h=>B.pass(h)&&h.owner==='ALLY'&&h.supply.ALLY&&!B.unitAt(s,h));
+    const dropTarget=airdropTarget(s),hasCut=allies.some(x=>!x.supplied);
+    $('airdrop-cost').textContent=u&&u.airdrop>0&&!hasCut?u.airdrop+'h':cost.airdrop+' CP';
+    $('airdrop').disabled=locked||s.cp.ALLY<cost.airdrop||cap.owner!=='ALLY'||!dropTarget;
+    $('airdrop').classList.toggle('urgent',hasCut&&!$('airdrop').disabled);
     $('reinforce-cost').textContent=cost.reinforce+' CP';$('reinforce').disabled=locked||s.cp.ALLY<cost.reinforce||cap.owner!=='ALLY'||!spawnSpace;
+    $('intel-chip').hidden=!s.aiMessage;if(s.aiMessage){$('intel-chip').textContent='偵察：'+s.aiMessage;$('intel-chip').title=s.aiMessage;}
     $('mission-text').textContent=s.holds.ALLY?`敵首都を確保中 ${s.holds.ALLY} / 24h`:s.holds.ENEMY?`自軍首都が危機！ ${s.holds.ENEMY} / 24h`:'敵首都を補給下で24時間確保';
     $('mission-text').style.color=s.holds.ENEMY?'var(--red)':'var(--gold)';
     $('objective-lights').innerHTML=s.cells.filter(h=>h.relay).map(h=>`<i class="obj-light ${h.owner==='ALLY'?'ally':h.owner==='ENEMY'?'enemy':''}" title="${h.owner==='ALLY'?'自軍':h.owner==='ENEMY'?'敵軍':'中立'}の中継拠点"></i>`).join('');
     $('objective-label').textContent=`中継 ${s.cells.filter(h=>h.relay&&h.owner==='ALLY').length}/3`;
     if(u){
-      const h=s.cells[B.loc(u)],status=!u.supplied?'補給途絶':u.pinned?'交戦拘束':u.rest>0?'再編成 '+u.rest+'h':u.attack?'攻撃中':'補給良好';
+      const h=s.cells[B.loc(u)],entPct=Math.round((u.entrench||0)*B.ENTRENCH_MAX_DEF);
+      const status=!u.supplied?'補給途絶':u.airdrop>0&&!h.supply.ALLY?`空輸補給 ${u.airdrop}h`:u.pinned?'交戦拘束':u.rest>0?'再編成 '+u.rest+'h':u.attack?'攻撃中':entPct>=5?`塹壕 +${entPct}%`:'補給良好';
       $('unit-name').textContent=u.name;$('unit-symbol').innerHTML=icon('u-'+u.type);$('unit-sub').textContent=`${B.U[u.type].name} / ${B.T[h.terrain].name} · ${status}`;
-      $('unit-status').textContent='● '+status;$('unit-status').style.color=!u.supplied?'var(--red)':u.pinned?'var(--gold)':'var(--green)';$('unit-route').textContent=u.wait?'味方の通過待ち':u.path.length?u.path.length+'マス先へ':'命令待機';
+      $('unit-status').textContent='● '+status;$('unit-status').style.color=!u.supplied?'var(--red)':u.pinned||u.airdrop>0?'var(--gold)':'var(--green)';$('unit-route').textContent=u.wait?'味方の通過待ち':u.path.length?u.path.length+'マス先へ':'命令待機';
       $('unit-org').textContent=Math.round(u.org)+'%';$('unit-men').textContent=format(B.U[u.type].men*u.str/100);$('org-fill').style.width=u.org+'%';$('str-fill').style.width=u.str+'%';
-      $('tactical-tip').textContent=!u.supplied?'補給が切れています。味方領地を首都へつなぎ直すか、補給下のマスへ後退させましょう。':u.pinned?'敵から攻撃を受けて移動を拘束されています。別の部隊で攻撃元を崩すか、空いた自軍マスへ後退を。':u.type==='ARM'?'機甲は平地で強く、森林や都市で弱くなります。敵の正面より、空いた翼から背後へ。':u.type==='INF'?'歩兵は守備と足止めが得意です。機動部隊が開いた通路を守り、逆包囲を防ぎましょう。':u.type==='SPG'?'砲兵が攻撃に参加すると地形防御が無効になります。歩兵や機甲と同じ敵を狙いましょう。':'自動車化は最速です。空いた拠点を取る、敵の背後へ回る、包囲の最後の穴を閉じる役に。';
+      $('tactical-tip').textContent=!u.supplied?'補給が切れています。領地をつなぎ直すか、「緊急空輸（25 CP）」で24時間持ちこたえましょう。':u.pinned?'敵から攻撃を受けて移動を拘束されています。別の部隊で攻撃元を崩すか、空いた自軍マスへ後退を。':u.type==='ARM'?'機甲は平地で強く、森林や都市で弱くなります。敵の正面より、空いた翼から背後へ。':u.type==='INF'?'歩兵は待機すると素早く塹壕を構築（最大防御＋25%）。前線を支え、逆包囲を防ぎましょう。':u.type==='SPG'?'砲兵が攻撃に参加すると地形防御を無効化し、敵の塹壕も大きく削ります。歩兵や機甲と同じ敵を狙いましょう。':'自動車化は最速です。空いた拠点を取る、敵の背後へ回る、包囲の最後の穴を閉じる役に。';
     }else{$('unit-name').textContent='指揮可能な部隊なし';$('unit-sub').textContent='—';$('unit-status').textContent='—';$('unit-org').textContent='—';$('unit-men').textContent='—';$('org-fill').style.width='0%';$('str-fill').style.width='0%';}
     const members=selectedUnits(),press=members.length>0&&members.every(x=>x.posture==='PRESS');
     if(selectedGroup&&members.length){
@@ -848,12 +909,20 @@ globalThis.PocketBlitz=PocketBlitz;
     if(!game)return;const u=B.unitById(game,selected),h=game.cells[hover??planTarget];
     if(h&&B.pass(h)){
       const cuts=h.owner?B.criticalTiles(game,h.owner).find(x=>x.cell===h.id):null;
-      if(cuts&&h.owner==='ENEMY'){$('map-hint').textContent=`このマスを取ると敵${cuts.count}個師団の補給を遮断。`;return;}
-      const target=B.unitAt(game,h);if(target&&target.team==='ENEMY'){const f=B.forecast(game,selectedUnits().map(u=>u.id),h.id);$('map-hint').textContent=`攻撃目安：${f.label} · ${f.count}部隊 / 敵ORG ${Math.round(target.org)}% · ${f.reason}`;return;}
+      if(cuts&&h.owner==='ENEMY'){$('map-hint').textContent=`補給の急所：ここを奪うと敵${cuts.count}個師団の補給を遮断！`;return;}
+      if(cuts&&h.owner==='ALLY'){$('map-hint').textContent=`自軍の急所：ここを失うと味方${cuts.count}個師団が孤立。守備を厚く。`;return;}
+      const target=B.unitAt(game,h);
+      if(target&&target.team==='ENEMY'){
+        const f=B.forecast(game,selectedUnits().map(u=>u.id),h.id);
+        const ent=Math.round((target.entrench||0)*B.ENTRENCH_MAX_DEF);
+        const entStr=ent>=5?` / 塹壕+${ent}%`:'';
+        const supStr=!target.supplied?' / 補給切れ':target.airdrop>0?` / 空輸${target.airdrop}h`:'';
+        $('map-hint').textContent=`${target.name}（${B.U[target.type].name} · ORG ${Math.round(target.org)}%${entStr}${supStr}）→ ${f.label} · ${f.reason}`;return;
+      }
       if(h.capitalFor){$('map-hint').textContent=h.capitalFor==='ENEMY'?'敵首都：自軍部隊を置き、補給をつないで24時間確保。':'自軍首都：すべての補給がここから届く。';return;}
       if(h.relay){$('map-hint').textContent='中継拠点：初占領で8 CP。補給中は12時間ごとに追加1 CP。';return;}
       $('map-hint').textContent=`${B.T[h.terrain].name} · 防御 +${Math.round(B.T[h.terrain].def*100)}%${appendRoute?' · 経由点追加ON':''}`;
-    }else if(u&&!u.supplied)$('map-hint').textContent='補給途絶。首都へ領地をつなぎ直そう。';
+    }else if(u&&!u.supplied)$('map-hint').textContent='補給途絶。領地をつなぎ直すか「緊急空輸」で耐えよう。';
     else if(u&&u.wait)$('map-hint').textContent='進路に味方がいます。経由点や停止命令で道を空けよう。';
     else {const m=selectedMission();$('map-hint').textContent=m?`${B.MISSION_TYPES[m.kind]}任務：${m.status}。目標をタップすると変更。`:'隊を選択 → 任務と目標を指定。部隊が継続して遂行します。';}
   }
@@ -864,6 +933,28 @@ globalThis.PocketBlitz=PocketBlitz;
     if(!Number.isFinite(records[key].kd))records[key].kd='Infinity';
     try{localStorage.setItem('pb_records_v6',JSON.stringify(records));}catch{/* Current result remains available. */}
   }
+  function drawReportChart(s){
+    const rc=$('report-chart');if(!rc)return;const rctx=rc.getContext('2d');
+    if(!sizeCanvas(rc,rctx))return;
+    const w=rc.clientWidth,h=rc.clientHeight,pad={l:38,r:10,t:10,b:20},pw=Math.max(10,w-pad.l-pad.r),ph=Math.max(10,h-pad.t-pad.b);
+    rctx.clearRect(0,0,w,h);
+    const hist=s.history&&s.history.length?s.history:[{tick:0,allyMen:s.received.ALLY,enemyMen:s.received.ENEMY}];
+    const maxTick=Math.max(12,hist.at(-1).tick),maxMen=Math.max(10000,...hist.flatMap(p=>[p.allyMen,p.enemyMen]));
+    rctx.strokeStyle='#2c3b3d';rctx.lineWidth=1;
+    for(let i=0;i<=2;i++){const y=pad.t+ph*i/2;rctx.beginPath();rctx.moveTo(pad.l,y);rctx.lineTo(w-pad.r,y);rctx.stroke();}
+    rctx.fillStyle='#748a85';rctx.font='9px monospace';rctx.textAlign='right';rctx.textBaseline='middle';
+    rctx.fillText(Math.round(maxMen/1000)+'k',pad.l-5,pad.t);rctx.fillText(Math.round(maxMen/2000)+'k',pad.l-5,pad.t+ph/2);rctx.fillText('0',pad.l-5,pad.t+ph);
+    rctx.textAlign='center';rctx.textBaseline='top';
+    rctx.fillText('0h',pad.l,pad.t+ph+5);rctx.fillText(Math.round(maxTick/2)+'h',pad.l+pw/2,pad.t+ph+5);rctx.fillText(maxTick+'h',pad.l+pw,pad.t+ph+5);
+    const plot=(key,color)=>{
+      rctx.beginPath();
+      hist.forEach((pt,i)=>{const x=pad.l+(pt.tick/maxTick)*pw,y=pad.t+ph*(1-pt[key]/maxMen);i?rctx.lineTo(x,y):rctx.moveTo(x,y);});
+      rctx.strokeStyle=color;rctx.lineWidth=2;rctx.stroke();
+      const last=hist.at(-1),lx=pad.l+(last.tick/maxTick)*pw,ly=pad.t+ph*(1-last[key]/maxMen);
+      rctx.beginPath();rctx.arc(lx,ly,3,0,Math.PI*2);rctx.fillStyle=color;rctx.fill();
+    };
+    plot('enemyMen',COLORS.ENEMY);plot('allyMen',COLORS.ALLY);
+  }
   function showReport(){
     if(!game)return;setSpeed(0);const s=game,r=B.report(s),win=s.winner==='ALLY',finished=s.finished;
     $('report-code').textContent=s.config.seed;$('report-title').textContent=!finished?'SITUATION REPORT':win?'OPERATION COMPLETE':s.winner==='DRAW'?'STALEMATE':'OPERATION FAILED';
@@ -871,12 +962,12 @@ globalThis.PocketBlitz=PocketBlitz;
     $('report-rank').textContent=r.rank;
     let lead='作戦継続中。次の突破口を見つけよう。',detail='包囲率を高めるには、敵の組織率を崩す前に退路を塞ぎましょう。';
     if(finished&&win){lead=r.rank==='S'?'突破、遮断、包囲。見事な作戦です。':r.rank==='A'?'戦線を動かし、作戦目標を達成。':'作戦成功。次は、より小さな損害で。';detail=r.pocket<.25?'次の課題：正面の消耗戦を減らし、敵の背後を押さえて包囲撃破を増やそう。':r.kd<2.5?'次の課題：単独の正面攻撃を避け、砲兵支援と多方向攻撃を組み合わせよう。':s.tick>300?'次の課題：歩兵が敵を拘束している間に、機動部隊を先へ進めよう。':'補給路を守りながら包囲を閉じた判断が、戦果につながりました。';}
-    if(finished&&!win){lead='敗因を一つ変えて、同じ戦場へ。';detail=s.reason.includes('首都')?'自軍首都と、機動部隊の背後の通路に守備を残しましょう。':'孤立した部隊は急速に弱くなります。補給路の守備と、組織率が尽きる前の後退を。';}
+    if(finished&&!win){lead='敗因を一つ変えて、同じ戦場へ。';detail=s.reason.includes('首都')?'自軍首都と、機動部隊の背後の通路に守備を残しましょう。':'孤立した部隊は急速に弱くなります。補給路の守備と、緊急空輸や早めの後退を活用しましょう。';}
     $('report-feedback').replaceChildren(document.createTextNode(lead));const small=document.createElement('small');small.textContent=detail;$('report-feedback').append(small);
     $('kpi-time').textContent=s.tick+' h';$('kpi-time-detail').textContent=`${Math.floor(s.tick/24)}日 ${s.tick%24}時間`;$('kpi-kd').textContent=(r.kd===Infinity?'∞':r.kd.toFixed(1))+' : 1';$('kpi-loss').textContent=`敵 ${format(r.killed)} / 自軍 ${format(r.loss)} 名`;
     $('kpi-pocket').textContent=Math.round(r.pocket*100)+'%';$('kpi-pocket-men').textContent=format(s.kpi.pocket)+' 名を包囲撃破';$('kpi-max').textContent=format(s.kpi.maxPocket)+' 名';
     $('report-score').textContent=finished&&win?`速度 ${r.speedScore}/40 ＋ 損害交換比 ${r.kdScore}/35 ＋ 包囲 ${r.pocketScore}/25 ＝ ${r.score}点（S:80点 / A:55点）`:'戦績への記録は勝利時のみ。損失ゼロの場合の交換比は∞として扱います。';
-    $('report-resume').hidden=finished;recordWin();save();changeScreen('report');
+    $('report-resume').hidden=finished;recordWin();save();changeScreen('report');requestAnimationFrame(()=>drawReportChart(s));
   }
   // ------------------------- Canvas renderer -------------------------
   function oriented(p,portrait){return portrait?{x:p.y,y:B.W-p.x}:p;}
@@ -913,6 +1004,7 @@ globalThis.PocketBlitz=PocketBlitz;
     const p=project(B.pos(u),v),ww=B.clamp(35*v.scale,mini?12:18,46),hh=ww*.59;
     const col=COLORS[u.team],active=!mini&&selectedMember(u);
     if(active){hexPath(context,p,B.R*v.scale*.92,v.portrait);context.strokeStyle='#e9d394';context.lineWidth=2;context.stroke();}
+    if(!mini&&u.airdrop>0){context.beginPath();context.arc(p.x,p.y,Math.max(13,18*v.scale),0,Math.PI*2);context.strokeStyle='#a5cc85bb';context.lineWidth=1.5;context.setLineDash([3,3]);context.stroke();context.setLineDash([]);}
     context.shadowColor='#0005';context.shadowBlur=mini?0:4;context.shadowOffsetY=2;context.fillStyle=u.team==='ALLY'?'#244640':'#573b35';context.fillRect(p.x-ww/2,p.y-hh/2,ww,hh);context.shadowBlur=0;context.shadowOffsetY=0;
     context.strokeStyle=col;context.lineWidth=active?1.7:1.1;context.strokeRect(p.x-ww/2,p.y-hh/2,ww,hh);
     context.strokeStyle=u.team==='ALLY'?'#c4ede1':'#f1c4b3';context.fillStyle=context.strokeStyle;context.lineWidth=Math.max(.8,v.scale);
@@ -922,6 +1014,7 @@ globalThis.PocketBlitz=PocketBlitz;
     }else if(u.type==='ARM'){context.beginPath();context.ellipse(p.x,p.y,ww*.28,hh*.29,0,0,Math.PI*2);context.stroke();}
     else{context.beginPath();context.arc(p.x,p.y,ww*.1,0,Math.PI*2);context.fill();}
     if(mini)return;
+    if((u.entrench||0)>=20){const eh=hh*(u.entrench/100);context.fillStyle='#a5cc85';context.fillRect(p.x-ww/2-3,p.y+hh/2-eh,2,eh);}
     context.fillStyle='#0f1b1c';context.fillRect(p.x-ww/2,p.y+hh/2+3,ww,5);
     context.fillStyle=COLORS.ALLY;context.fillRect(p.x-ww/2,p.y+hh/2+3,ww*u.org/100,2);
     context.fillStyle=COLORS.NEUTRAL;context.fillRect(p.x-ww/2,p.y+hh/2+6,ww*u.str/100,1.5);
@@ -937,11 +1030,16 @@ globalThis.PocketBlitz=PocketBlitz;
   }
   function drawBoard(context,s,v,now=0,mini=false){
     context.clearRect(0,0,v.width,v.height);context.save();
+    const night=!mini&&(s.tick%24<6||s.tick%24>=20);
+    const pulse=reducedMotion?.55:.45+.3*Math.sin(now*.005);
     for(const h of s.cells){
       if(h.outside)continue;const p=project(B.pos(h),v),r=B.R*v.scale;
       hexPath(context,p,r-1,v.portrait);context.fillStyle=B.T[h.terrain].color;context.fill();
       if(B.pass(h)){context.fillStyle=h.owner==='ALLY'?'#72d9cb0e':h.owner==='ENEMY'?'#ee8f7414':'#e5cf8a0a';context.fill();if(h.owner&&!h.supply[h.owner]){context.fillStyle='#080f10a3';context.fill();}}
-      context.strokeStyle=h.owner==='ALLY'?'#668c7655':h.owner==='ENEMY'?'#967b6655':'#b6a77855';context.lineWidth=.7;context.stroke();terrainMark(context,h,p,v.scale);
+      if(night){context.fillStyle='rgba(8,16,32,0.14)';context.fill();}
+      context.strokeStyle=h.owner==='ALLY'?'#668c7655':h.owner==='ENEMY'?'#967b6655':'#b6a77855';context.lineWidth=.7;context.stroke();
+      if(!mini&&B.pass(h)&&h.owner&&!h.supply[h.owner]){hexPath(context,p,r-2.5,v.portrait);context.strokeStyle=`rgba(240,133,117,${pulse.toFixed(2)})`;context.lineWidth=1.3;context.stroke();}
+      terrainMark(context,h,p,v.scale);
     }
     // Low contrast rails; supply uses its own moving, colored lines.
     context.beginPath();for(const h of s.cells.filter(h=>h.rail&&B.pass(h)))for(const n of B.neighbors(s,h))if(n.rail&&n.id>h.id&&B.pass(n)){const p=project(B.pos(h),v),q=project(B.pos(n),v);context.moveTo(p.x,p.y);context.lineTo(q.x,q.y);}
@@ -952,21 +1050,64 @@ globalThis.PocketBlitz=PocketBlitz;
       for(const team of B.TEAMS)for(const cut of B.criticalTiles(s,team).filter(x=>x.count>=2)){
         const h=s.cells[cut.cell];if(B.unitAt(s,h))continue;const p=project(B.pos(h),v);context.beginPath();context.arc(p.x,p.y,7,0,Math.PI*2);context.fillStyle='#263229';context.fill();context.strokeStyle='#d5bd79';context.lineWidth=1;context.stroke();context.fillStyle='#ead498';context.font='bold 8px sans-serif';context.textAlign='center';context.textBaseline='middle';context.fillText(String(cut.count),p.x,p.y);
       }
+      // Supply cut preview: highlight all divisions that would lose supply if this choke point falls.
+      const focusId=hover??planTarget,fh=focusId!==null&&focusId!==undefined?s.cells[focusId]:null;
+      const previewCut=fh&&fh.owner?B.criticalTiles(s,fh.owner).find(x=>x.cell===fh.id):null;
+      if(previewCut){
+        const fp=project(B.pos(fh),v),isEnemy=fh.owner==='ENEMY',cutCol=isEnemy?'#e7cf8e':'#f08575';
+        for(const uid of previewCut.ids){
+          const tu=B.unitById(s,uid);if(!tu)continue;const tp=project(B.pos(tu),v);
+          context.beginPath();context.moveTo(fp.x,fp.y);context.lineTo(tp.x,tp.y);context.strokeStyle=cutCol;context.lineWidth=1.6;context.setLineDash([3,4]);context.stroke();context.setLineDash([]);
+          context.beginPath();context.arc(tp.x,tp.y,Math.max(14,20*v.scale),0,Math.PI*2);context.strokeStyle=cutCol;context.lineWidth=2;context.stroke();
+        }
+      }
     }
     for(const h of s.cells){
       if(h.capitalFor||h.relay){const p=project(B.pos(h),v);context.textAlign='center';context.textBaseline='middle';context.fillStyle=h.owner?COLORS[h.owner]:COLORS.NEUTRAL;
         const markY=p.y-B.R*v.scale*.61,markSize=Math.max(mini?3:3.5,5*v.scale);context.beginPath();
         if(h.capitalFor){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=markSize*(i%2?.43:1),x=p.x+Math.cos(a)*r,y=markY+Math.sin(a)*r;i?context.lineTo(x,y):context.moveTo(x,y);}context.closePath();context.fill();}
         else{context.moveTo(p.x,markY-markSize);context.lineTo(p.x+markSize*.7,markY);context.lineTo(p.x,markY+markSize);context.lineTo(p.x-markSize*.7,markY);context.closePath();context.strokeStyle=context.fillStyle;context.lineWidth=.9;context.stroke();}
-        if(!mini&&v.scale>.65&&h.capitalFor){context.font='8px sans-serif';context.fillStyle='#c5ceba';context.fillText(h.capitalFor==='ALLY'?'自軍首都':'敵首都',p.x,p.y+B.R*v.scale*.76);}}
+        if(!mini&&v.scale>.65&&h.capitalFor){context.font='8px sans-serif';context.fillStyle='#c5ceba';context.fillText(h.capitalFor==='ALLY'?'自軍首都':'敵首都',p.x,p.y+B.R*v.scale*.76);}
+        if(!mini&&h.capitalFor){
+          const hold=h.capitalFor==='ENEMY'?s.holds.ALLY:s.holds.ENEMY;
+          if(hold>0){
+            const rr=B.R*v.scale*.88,col=h.capitalFor==='ENEMY'?COLORS.ALLY:COLORS.ENEMY;
+            context.beginPath();context.arc(p.x,p.y,rr,-Math.PI/2,-Math.PI/2+Math.PI*2*(hold/B.CAPTURE_HOURS));
+            context.strokeStyle=col;context.lineWidth=3;context.stroke();
+            context.fillStyle=col;context.font='bold 9px monospace';context.fillText(`${hold}/${B.CAPTURE_HOURS}h`,p.x,p.y-B.R*v.scale*.92);
+          }
+        }
+      }
     }
     if(!mini){
       if(s.config.ai==='GUIDED')for(const enemy of s.units.filter(u=>u.team==='ENEMY'))pathLine(context,s,enemy,enemy.path,v,'#f08575b0',1.7,true);
-      const mission=selectedMission();if(mission){const p=project(B.pos(s.cells[mission.target]),v);context.beginPath();context.arc(p.x,p.y,Math.max(9,15*v.scale),0,Math.PI*2);context.strokeStyle=COLORS.NEUTRAL;context.lineWidth=2;context.setLineDash([3,4]);context.stroke();context.setLineDash([]);context.font='bold 10px sans-serif';context.textAlign='center';context.fillStyle=COLORS.NEUTRAL;context.fillText(B.MISSION_TYPES[mission.kind],p.x,p.y-20*v.scale);}
+      const selM=selectedMission();
+      for(const m of s.missions){
+        const mh=s.cells[m.target];if(!mh)continue;const isSel=selM&&m.id===selM.id,p=project(B.pos(mh),v);
+        context.beginPath();context.arc(p.x,p.y,Math.max(isSel?9:7,(isSel?15:11)*v.scale),0,Math.PI*2);
+        context.strokeStyle=isSel?COLORS.NEUTRAL:'#72d9cb66';context.lineWidth=isSel?2:1.2;context.setLineDash([3,4]);context.stroke();context.setLineDash([]);
+        if(isSel||v.scale>=.72){context.font=(isSel?'bold 10px':'8px')+' sans-serif';context.textAlign='center';context.fillStyle=isSel?COLORS.NEUTRAL:'#a7b6b1bb';context.fillText(B.MISSION_TYPES[m.kind],p.x,p.y-(isSel?20:15)*v.scale);}
+      }
       for(const u of s.units)if(u.path.length&&u.team==='ALLY')pathLine(context,s,u,u.path,v,selectedMember(u)?'#e5cd8ddd':'#77b8a75c',selectedMember(u)?2.3:1.2);
       if(ghost.length){const u=B.unitById(s,selected);if(u)pathLine(context,s,appendRoute&&u.path.length?s.cells[u.path.at(-1)]:u,ghost,v,'#e9dca285',1.4,true);}
       if(hover!==null&&s.cells[hover]&&!s.cells[hover].outside){const p=project(B.pos(s.cells[hover]),v);hexPath(context,p,B.R*v.scale-2,v.portrait);context.strokeStyle='#e8d79e';context.lineWidth=1.4;context.stroke();}
       for(const mark of s.markers){const p=project(B.pos(s.cells[mark.cell]),v);hexPath(context,p,B.R*v.scale-3,v.portrait);context.strokeStyle='#ed8f6eaa';context.lineWidth=1.5;context.setLineDash([3,3]);context.stroke();context.setLineDash([]);context.font='8px sans-serif';context.textAlign='center';context.fillStyle=COLORS.ENEMY;context.fillText(mark.label,p.x,p.y+B.R*v.scale*.75);}
+      // Combat engagement lines & artillery shockwaves
+      for(const b of s.bubbles){
+        if(!s.cells[b.target])continue;const end=project(B.pos(s.cells[b.target]),v);
+        const lCol=b.attackerTeam==='ENEMY'?'rgba(240,133,117,0.72)':'rgba(231,207,142,0.78)';
+        for(const hid of b.from){
+          const fp=project(B.pos(s.cells[hid]),v);
+          context.beginPath();context.moveTo(fp.x,fp.y);context.lineTo(end.x,end.y);
+          context.strokeStyle=lCol;context.lineWidth=2.2;context.setLineDash([5,4]);context.lineDashOffset=reducedMotion?0:-now*.024;context.stroke();
+        }
+        context.setLineDash([]);context.lineDashOffset=0;
+        if(b.siege){
+          const wave=reducedMotion?.6:((now*.0018)%1);
+          context.beginPath();context.arc(end.x,end.y,B.R*v.scale*(.35+wave*.55),0,Math.PI*2);
+          context.strokeStyle=`rgba(231,207,142,${(1-wave)*.85})`;context.lineWidth=2;context.stroke();
+        }
+      }
     }
     for(const u of s.units)drawUnit(context,u,v,mini?null:selected,now,mini);
     if(!mini){
@@ -1032,6 +1173,7 @@ globalThis.PocketBlitz=PocketBlitz;
   for(const name of ['waypoint','mobile-waypoint'])$(name).addEventListener('click',()=>{if(!game||game.finished)return;appendRoute=!appendRoute;syncWaypoint();toast(appendRoute?'経由点追加ON：現在のルートの末尾へ追加します。':'経由点追加OFF：新しいルートに置き換えます。');});
   for(const name of ['roster','mobile-roster'])$(name).addEventListener('click',e=>{const b=e.target.closest('[data-unit]');if(b){chooseUnit(+b.dataset.unit,true);if(name==='mobile-roster')$('roster-dialog').close();}});
   $('blitz').addEventListener('click',()=>{if(!game||game.finished)return;const before=B.serialize(game);if(B.blitz(game)){remember(before);processEvents();updateUI();save();}});
+  $('airdrop').addEventListener('click',()=>{if(!game||game.finished)return;const target=airdropTarget(game);if(!target){toast('空輸対象の部隊がありません。');return;}const before=B.serialize(game),r=B.airdropSupply(game,target.id);if(r.ok){remember(before);processEvents();updateUI();save();}else toast(r.reason);});
   $('reinforce').addEventListener('click',()=>{if(!game||game.finished)return;const before=B.serialize(game),r=B.reinforcement(game);if(r.ok){remember(before);selected=r.unit;selectedGroup=null;syncMissionControl();processEvents();updateUI();save();sound('order');}else toast(r.reason);});
   $$('[data-plan]').forEach(b=>b.addEventListener('click',()=>{config.plan=b.dataset.plan;updateSetup();sound();}));
   $('battle-plan').addEventListener('click',()=>{if(!game||game.finished)return;setSpeed(0);$('plan-dialog').showModal();});

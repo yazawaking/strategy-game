@@ -53,6 +53,11 @@ dialog{background:#1b292b;color:var(--ink);border:1px solid #59746b;border-radiu
 .share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.share-row .primary{flex:1.4;min-width:180px;justify-content:center}.share-row .soft-btn{flex:1;min-width:130px}
 @media(prefers-reduced-motion:reduce){.pocket-banner{transition:none;transform:translate(-50%,0) scale(1)}}
 @media(max-width:700px){.pocket-banner{top:14%;padding:9px 16px}.pocket-banner strong{font-size:16px}}
+.bar-fill{background:#6ce5c2}.bar-fill.str{background:#e5a95c}
+.daily-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-radius:4px;border:1px solid #6a8a7f;background:linear-gradient(90deg,#1a2f32,#1c2a27);color:var(--ink);text-align:left;transition:border-color .15s,background .15s}.daily-btn:hover{border-color:var(--blue);background:linear-gradient(90deg,#203b3e,#223430)}.daily-btn strong{display:block;font-size:13px;color:var(--blue)}.daily-btn small{display:block;margin-top:3px;font-size:11px;color:var(--sub)}.daily-badge{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 8px;border-radius:3px;border:1px solid #e7cf8e66;color:var(--gold);background:#252316;white-space:nowrap}
+.bar-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--sub);white-space:nowrap}.bar-legend span{display:inline-flex;align-items:center;gap:4px}.bar-legend i{display:inline-block;width:10px;height:3px;border-radius:1px}.bar-legend i.move{background:#edf1df}.bar-legend i.org{background:#6ce5c2}.bar-legend i.str{background:#e5a95c}.bar-legend i.ent{width:3px;height:10px;background:#a5cc85}
+.rank-box{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}.rank-title-badge{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--gold);background:#252316;border:1px solid #e7cf8e66;border-radius:3px;padding:2px 8px;white-space:nowrap}
+@media(max-width:700px){.bar-legend{width:100%;justify-content:center;gap:8px;font-size:9px;padding-top:2px}.map-legend{flex-wrap:wrap;gap:4px}}
 </style>
 </head>
 <body>
@@ -69,7 +74,7 @@ dialog{background:#1b292b;color:var(--ink);border:1px solid #59746b;border-radiu
 <button class="doctrine" data-doc="FIREPOWER" aria-pressed="false"><span class="doctrine-icon"><svg class="icon"><use href="#i-target"/></svg></span><span><strong>圧倒的火力</strong><small>重砲2個・多方向攻撃強化。要塞線を崩す。</small></span><span class="choice-dot"></span></button>
 <button class="doctrine" data-doc="INFILTRATION" aria-pressed="false"><span class="doctrine-icon"><svg class="icon"><use href="#i-route"/></svg></span><span><strong>浸透強襲</strong><small>歩兵・車両は森林移動減速なし。増援30 CP。</small></span><span class="choice-dot"></span></button>
 </div></section>
-<div class="deploy-actions"><button id="quick-launch" class="primary"><span>⚡ 今すぐ出撃する</span><svg class="icon"><use href="#i-arrow"/></svg></button><div class="deploy-sub-actions"><button id="launch" class="soft-btn">作戦を立てて開始</button><button id="continue" class="soft-btn" hidden>中断した作戦を再開</button></div><p class="deploy-note">即出撃はすぐ戦線が動き出します。スペースキーかボタンでいつでも一時停止できます。</p></div></div>
+<div class="deploy-actions"><button id="quick-launch" class="primary"><span>⚡ 今すぐ出撃する</span><svg class="icon"><use href="#i-arrow"/></svg></button><button id="daily-launch" class="daily-btn"><span><strong id="daily-title">📅 本日のデイリー作戦</strong><small id="daily-sub">全員同じ戦場でスコア競争</small></span><span id="daily-best" class="daily-badge">未挑戦</span></button><div class="deploy-sub-actions"><button id="launch" class="soft-btn">作戦を立てて開始</button><button id="continue" class="soft-btn" hidden>中断した作戦を再開</button></div><p class="deploy-note">即出撃はすぐ戦線が動き出します。スペースキーかボタンでいつでも一時停止できます。</p></div></div>
 <div class="setup-main"><section class="map-stage"><div class="map-stage-head"><strong id="preview-title">平原の機動決戦</strong><span class="eyebrow">OPERATION PREVIEW</span></div><div class="preview-wrap"><canvas id="preview-canvas" aria-label="初期配置と地形のプレビュー"></canvas><span class="preview-corner">N ↑ &nbsp; / &nbsp; TACTICAL GRID</span><div class="preview-legend"><span><i class="dot"></i>自軍</span><span><i class="dot red"></i>敵軍</span><span><i class="dot neutral"></i>補給拠点</span></div></div><div class="map-stage-foot"><span><b>11</b> vs <b>11</b> 師団</span><span class="balance-check">✓ 全師団の初期補給を確保</span><span class="desktop-only">ROTATIONAL BALANCE</span></div></section>
 <section class="battlefield-select"><div class="section-label">02 / 戦場 <small>地形も配置も、作戦ごとに変化</small></div><div class="map-options" id="map-options"><button class="map-option" data-map="PLAINS" aria-pressed="true"><svg class="icon"><use href="#i-plain"/></svg><span>平原</span></button><button class="map-option" data-map="FOREST" aria-pressed="false"><svg class="icon"><use href="#i-forest"/></svg><span>森林</span></button><button class="map-option" data-map="CORRIDOR" aria-pressed="false"><svg class="icon"><use href="#i-mountain"/></svg><span>山岳回廊</span></button><button class="map-option" data-map="RANDOM" aria-pressed="false"><svg class="icon"><use href="#i-dice"/></svg><span>ランダム</span></button></div><p class="map-description" id="map-description"></p></section>
 <div class="setup-row"><section class="difficulty"><div class="section-label">03 / 敵司令官</div><div class="segmented" id="ai-options"><button data-ai="GUIDED" aria-pressed="true">練習</button><button data-ai="NORMAL" aria-pressed="false">標準</button><button class="master" data-ai="MASTER" aria-pressed="false">上級</button></div></section><section class="seed-control"><div class="section-label">作戦コード</div><div class="seed-input"><input id="seed" maxlength="24" aria-label="作戦コード。同じコードと設定で同じ初期配置になります" spellcheck="false" autocomplete="off"><button id="reroll" class="icon-btn" aria-label="新しい配置にする" title="配置を再生成"><svg class="icon"><use href="#i-dice"/></svg></button></div></section></div><p id="difficulty-note" class="tiny muted" style="margin-top:9px">敵味方の初期戦力は同等。戦術の違いで難易度が変わります。</p><section class="plan-pick"><div class="section-label">04 / 最初の作戦案 <small>各隊に任務を一括配備</small></div><div class="segmented"><button data-plan="NORTH" aria-pressed="false">北翼突破</button><button data-plan="BALANCED" aria-pressed="true">両翼展開</button><button data-plan="SOUTH" aria-pressed="false">南翼突破</button></div><p class="tiny muted" id="plan-description">主攻を片翼に集中。歩兵は中央、反対の翼は拠点、予備は補給路を守ります。</p></section>
@@ -81,14 +86,14 @@ dialog{background:#1b292b;color:var(--ink);border:1px solid #59746b;border-radiu
 <header class="battle-header"><div class="battle-brand"><button id="back-setup" class="icon-btn" aria-label="作戦設定へ戻る"><svg class="icon"><use href="#i-back"/></svg></button><div class="brand"><span class="brand-mark">ϟ</span>POCKET BLITZ</div></div><div class="battle-meta"><div class="stat"><small>作戦時間</small><span id="ui-time">☾ D01 · 00:00</span></div><div class="stat cp"><small>指揮ポイント</small><span id="ui-cp">45</span> CP</div><div class="stat desktop-only"><small>敵 / 味方 損失</small><span id="ui-loss">0 / 0</span></div></div></header>
 <nav class="controlbar" aria-label="戦場の操作"><div class="control-left"><span id="phase-chip" class="chip green">指揮中</span><button id="pace-toggle" class="soft-btn" aria-pressed="false">▶ ×1</button><button id="auto-pause" class="soft-btn active" aria-pressed="true" title="首都の危機・複数部隊の補給途絶で自動停止">危機停止 ON</button></div><div class="control-right"><button id="supply-toggle" aria-label="補給線の表示切り替え" class="soft-btn active" aria-pressed="true"><svg class="icon"><use href="#i-route"/></svg><span class="label">補給線</span></button><button id="report-button" aria-label="戦果レポート" class="soft-btn"><svg class="icon"><use href="#i-report"/></svg><span class="label">戦果</span></button><button id="sound-toggle" class="icon-btn" aria-label="効果音を有効にする"><svg class="icon"><use href="#i-muted"/></svg></button><button class="icon-btn" data-help aria-label="遊び方"><svg class="icon"><use href="#i-help"/></svg></button></div></nav>
 <div class="ticker" aria-live="polite"><span class="eyebrow">FIELD REPORT</span><span id="field-message">任務を託し、動く戦線を見渡そう。いつでも指示を変更できます。</span><span id="intel-chip" class="intel-chip" hidden></span></div>
-<div class="war-room"><main class="map-room"><div class="objective-bar"><span class="objective-title" id="mission-text">敵首都を補給下で24時間確保</span><span class="objective-progress"><span id="objective-label">中継拠点</span><span id="objective-lights" style="display:flex;gap:6px"></span></span></div><div id="canvas-wrap"><canvas id="game-canvas" tabindex="0" aria-label="戦場。味方を選択して目的地をタップ。ドラッグで進軍。空白のドラッグや2本指で地図を移動・拡大。"></canvas><div id="paused-label" class="paused-label">PAUSED · 作戦を考える</div><div id="map-hint" class="map-hint">歩兵で正面を押さえ、機甲部隊を側面へ。</div><div class="map-tools"><button id="zoom-out" class="icon-btn" aria-label="縮小"><svg class="icon"><use href="#i-minus"/></svg></button><button id="zoom-in" class="icon-btn" aria-label="拡大"><svg class="icon"><use href="#i-plus"/></svg></button><button id="zoom-fit" class="icon-btn" aria-label="地図全体を表示"><svg class="icon"><use href="#i-fit"/></svg></button></div></div><footer class="map-legend"><div class="group-controls" aria-label="部隊をまとめて選択"><button data-group="NORTH" aria-pressed="false">第1機動隊</button><button data-group="LINE" aria-pressed="false">歩兵・砲兵</button><button data-group="SOUTH" aria-pressed="false">第2機動隊</button><button data-group="RESERVE" aria-pressed="false">予備</button></div><span id="map-orientation" class="desktop-only">自軍：西 / 敵軍：東</span></footer></main>
+<div class="war-room"><main class="map-room"><div class="objective-bar"><span class="objective-title" id="mission-text">敵首都を補給下で24時間確保</span><span class="objective-progress"><span id="objective-label">中継拠点</span><span id="objective-lights" style="display:flex;gap:6px"></span></span></div><div id="canvas-wrap"><canvas id="game-canvas" tabindex="0" aria-label="戦場。味方を選択して目的地をタップ。ドラッグで進軍。空白のドラッグや2本指で地図を移動・拡大。"></canvas><div id="pocket-banner" class="pocket-banner" aria-live="assertive" hidden><span class="pb-kicker">POCKET CLOSED</span><strong id="pb-title">包囲殲滅</strong><small id="pb-sub"></small></div><div id="paused-label" class="paused-label">PAUSED · 作戦を考える</div><div id="map-hint" class="map-hint">歩兵で正面を押さえ、機甲部隊を側面へ。</div><div class="map-tools"><button id="zoom-out" class="icon-btn" aria-label="縮小"><svg class="icon"><use href="#i-minus"/></svg></button><button id="zoom-in" class="icon-btn" aria-label="拡大"><svg class="icon"><use href="#i-plus"/></svg></button><button id="zoom-fit" class="icon-btn" aria-label="地図全体を表示"><svg class="icon"><use href="#i-fit"/></svg></button></div></div><footer class="map-legend"><div class="group-controls" aria-label="部隊をまとめて選択"><button data-group="NORTH" aria-pressed="false">第1機動隊</button><button data-group="LINE" aria-pressed="false">歩兵・砲兵</button><button data-group="SOUTH" aria-pressed="false">第2機動隊</button><button data-group="RESERVE" aria-pressed="false">予備</button></div><div class="bar-legend" aria-label="師団ゲージの凡例"><span><i class="move"></i>上:進軍</span><span><i class="org"></i>下1:組織率</span><span><i class="str"></i>下2:兵力</span><span><i class="ent"></i>左:塹壕</span></div><span id="map-orientation" class="desktop-only">自軍：西 / 敵軍：東</span></footer></main>
 <aside class="command-panel" aria-label="部隊コマンド"><section class="unit-section"><div class="panel-heading"><span class="eyebrow">UNIT COMMAND</span><span id="unit-count">11 UNITS</span></div><div class="unit-header"><div id="unit-symbol" class="unit-symbol"></div><div class="unit-name-wrap"><h2 id="unit-name" class="unit-title">第1歩兵師団</h2><div id="unit-sub" class="unit-sub">歩兵 / 平原</div></div></div><div class="unit-status"><span id="unit-status">● 補給良好</span><span id="unit-route">命令待機</span></div><div class="bars"><div><div class="bar-label"><span>組織率</span><b id="unit-org">100%</b></div><div class="bar-track"><div id="org-fill" class="bar-fill"></div></div></div><div><div class="bar-label"><span>兵力</span><b id="unit-men">10,000</b></div><div class="bar-track"><div id="str-fill" class="bar-fill str"></div></div></div></div><div class="unit-controls"><button id="unit-prev" class="soft-btn" aria-label="前の部隊">◀</button><select id="mission-mode" aria-label="部隊の任務"><option value="CAPTURE">制圧</option><option value="FLANK">迂回</option><option value="DEFEND">防衛</option><option value="MANUAL">直接移動</option></select><button id="unit-halt" class="soft-btn">停止</button><button id="posture" class="soft-btn" aria-pressed="false" title="安全優先：組織率30%未満なら退路があると自動後退。強行：崩れるまで継戦。">安全優先</button><button id="waypoint" class="soft-btn btn-waypoint" aria-pressed="false">経由点</button><button id="unit-next" class="soft-btn" aria-label="次の部隊">▶</button></div></section>
 <section class="skill-section"><div class="eyebrow">COMMAND ABILITIES</div><div class="skill-grid"><button id="blitz" class="skill"><span class="skill-name"><svg class="icon"><use href="#i-bolt"/></svg>電撃戦</span><small id="blitz-cost">30 CP</small></button><button id="airdrop" class="skill airdrop" title="選択中または孤立中の部隊と隣接味方へ24時間の空輸補給"><span class="skill-name"><svg class="icon"><use href="#i-airdrop"/></svg>緊急空輸</span><small id="airdrop-cost">25 CP</small></button><button id="reinforce" class="skill reinforce"><span class="skill-name"><svg class="icon"><use href="#i-shield"/></svg>緊急増援</span><small id="reinforce-cost">45 CP</small></button></div><p class="skill-caption">電撃戦：機動＋65%・火力＋45%（36h）。<br>緊急空輸：対象と隣接味方へ24時間補給。</p><button id="roster-mobile" class="soft-btn mobile-only">部隊一覧 / 経由点</button></section>
 <section class="roster-section"><div class="roster-head"><span>配備部隊</span><span id="supply-count">11 / 11 補給中</span></div><div id="roster" class="roster-list"></div></section><div class="mini-objective"><strong>指揮官へのヒント</strong><span id="tactical-tip">砲兵を攻撃に加えると、森林や都市の地形防御を無効化できます。</span></div></aside></div>
 <div class="execution-dock"><div class="turn-copy"><strong id="command-title">任務を配備済み</strong><span id="command-detail">目標確保・防衛・回復後の復帰を部隊に任せます。</span></div><button id="undo-order" class="soft-btn" disabled title="一時停止中の指示を1つ戻す">↶ 戻す</button><button id="battle-plan" class="soft-btn">作戦案</button><button id="run-toggle" class="primary">▶ 作戦開始</button></div>
 </section>
-<section id="screen-report" class="screen" aria-label="戦果レポート"><article class="report"><div class="report-top"><span class="eyebrow">AFTER ACTION REPORT</span><span id="report-code" class="chip">OPERATION</span></div><h1 id="report-title">OPERATION COMPLETE</h1><p id="report-subtitle" class="report-subtitle"></p><div class="rank-row"><span id="report-rank" class="rank">S</span><div id="report-feedback" class="rank-feedback"></div></div><div class="kpis"><div class="kpi"><small>作戦経過時間</small><strong id="kpi-time"></strong><span id="kpi-time-detail"></span></div><div class="kpi"><small>損害交換比</small><strong id="kpi-kd"></strong><span id="kpi-loss"></span></div><div class="kpi"><small>包囲殲滅率</small><strong id="kpi-pocket"></strong><span id="kpi-pocket-men"></span></div><div class="kpi"><small>最大ポケット撃破</small><strong id="kpi-max"></strong><span>同じ孤立地域での累計兵力</span></div></div><div class="report-chart-wrap"><div class="report-chart-head"><span>戦況推移（総兵力）</span><div class="report-chart-legend"><span><i class="dot"></i>自軍</span><span><i class="dot red"></i>敵軍</span></div></div><canvas id="report-chart" aria-label="作戦経過ごとの自軍と敵軍の総兵力推移グラフ"></canvas></div><div id="report-score" class="report-score"></div><div class="share-row"><button id="share-x" class="primary"><span>Xで戦果をシェア</span></button><button id="share-copy" class="soft-btn">結果をコピー</button></div><div class="report-actions"><button id="report-resume" class="primary">戦場へ戻る <svg class="icon"><use href="#i-arrow"/></svg></button><button id="replay" class="soft-btn">同じ戦場で再戦</button><button id="new-battle" class="soft-btn">新しい作戦へ</button></div><p class="report-footer">同じ作戦コード・設定なら、同じ地形と初期配置で再挑戦できます。</p></article></section>
-<dialog id="help-dialog"><div class="dialog-head"><h2>任務を託し、戦線を読む。</h2><button class="icon-btn" data-close aria-label="閉じる">×</button></div><div class="help-step"><h3>1. 最初に作戦を決める</h3><p>北翼突破・両翼展開・南翼突破から選ぶと、機動隊・歩兵・予備に任務が入ります。「作戦開始」でリアルタイムに進行。時間ごとの強制停止はありません。各隊の任務はいつでも上書きできます。</p></div><div class="help-step"><h3>2. 各隊に目標を託す</h3><p>地図下の隊ボタンを選び、「制圧・迂回・防衛」を選んで目標をタップ。制圧は目標を取り、その周辺を防衛します。迂回は敵のいるマスを避けます。防衛は指定地点の周辺に対応し、遠い敵を追いません。待機中の部隊は自動で塹壕を構築し防御力が最大＋25%上がります。</p></div><div class="help-step"><h3>3. 判断が必要なときに介入</h3><p>部隊は組織率が下がると安全な場所へ後退し、回復後に元の任務へ復帰します。孤立した先遣隊は「緊急空輸（25 CP）」で24時間補給を維持でき、その間に補給路を奪回できます。補給路を誰が奪回するか、予備をどこへ送るかは指揮官の判断です。</p></div><div class="help-step"><h3>動く戦況を見届ける</h3><p>標準速度では1時間が実時間0.7秒。平地の機甲は約8秒、歩兵は約16秒で1マス進みます。×2も選べます。「危機停止」は首都に敵が迫る、または2部隊以上の補給が切れると一時停止します。OFFにもできます。単なる移動完了や日付変更では止まりません。</p></div><div class="help-step"><h3>包囲を決める</h3><p>歩兵で敵の移動を拘束し、機動隊を迂回させ、首都への領地接続を切ります。補給の急所マスにカーソルを合わせると、孤立する敵師団が強調表示されます。補給途絶は攻撃・防御・速度を30%へ低下。重砲は攻撃参加で地形防御を無効化し、塹壕も大きく削ります。敵首都を補給下で24時間守るか、全敵師団を倒せば勝利です。</p></div><div class="help-step"><h3>考える時間は自分で取れる</h3><p>いつでも一時停止して指示できます。停止中の指示は「戻す」で取り消し可能。進行を再開すると取り消し履歴は確定します。練習モードは敵の現在の予定ルートを表示し、最初の48時間は敵が守備を続けます。予定は敵の次の判断で変わります。</p></div><p class="help-keys"><kbd>Space</kbd> 停止 / 再開　<kbd>Z</kbd> 停止中の指示を戻す　<kbd>X</kbd> 任務解除・停止　<kbd>S</kbd> 補給線<br>Shift＋目標 / 「経由点」：直接移動のルート追加。空白のドラッグで地図移動、2本指で拡大。画面を離れると自動停止します。</p></dialog>
+<section id="screen-report" class="screen" aria-label="戦果レポート"><article class="report"><div class="report-top"><span class="eyebrow">AFTER ACTION REPORT</span><span id="report-code" class="chip">OPERATION</span></div><h1 id="report-title">OPERATION COMPLETE</h1><p id="report-subtitle" class="report-subtitle"></p><div class="rank-row"><div class="rank-box"><span id="report-rank" class="rank">S</span><span id="report-rank-title" class="rank-title-badge">元帥</span></div><div id="report-feedback" class="rank-feedback"></div></div><div class="kpis"><div class="kpi"><small>作戦経過時間</small><strong id="kpi-time"></strong><span id="kpi-time-detail"></span></div><div class="kpi"><small>損害交換比</small><strong id="kpi-kd"></strong><span id="kpi-loss"></span></div><div class="kpi"><small>包囲殲滅率</small><strong id="kpi-pocket"></strong><span id="kpi-pocket-men"></span></div><div class="kpi"><small>最大ポケット撃破</small><strong id="kpi-max"></strong><span>同じ孤立地域での累計兵力</span></div></div><div class="report-chart-wrap"><div class="report-chart-head"><span>戦況推移（総兵力）</span><div class="report-chart-legend"><span><i class="dot"></i>自軍</span><span><i class="dot red"></i>敵軍</span></div></div><canvas id="report-chart" aria-label="作戦経過ごとの自軍と敵軍の総兵力推移グラフ"></canvas></div><div id="report-score" class="report-score"></div><div class="share-row"><button id="share-x" class="primary"><span>Xで戦果をシェア</span></button><button id="share-image" class="soft-btn">結果画像を保存</button><button id="share-copy" class="soft-btn">結果をコピー</button></div><div class="report-actions"><button id="report-resume" class="primary">戦場へ戻る <svg class="icon"><use href="#i-arrow"/></svg></button><button id="replay" class="soft-btn">同じ戦場で再戦</button><button id="new-battle" class="soft-btn">新しい作戦へ</button></div><p class="report-footer">同じ作戦コード・設定なら、同じ地形と初期配置で再挑戦できます。</p></article></section>
+<dialog id="help-dialog"><div class="dialog-head"><h2>任務を託し、戦線を読む。</h2><button class="icon-btn" data-close aria-label="閉じる">×</button></div><div class="help-step"><h3>師団のゲージの見方</h3><p>師団アイコンの<strong>上の白バー</strong>は「次のマスへの進軍進捗」、<strong>下の上段（緑〜黄〜赤）</strong>は「組織率（戦意・0%で後退または壊滅）」、<strong>下の下段（橙）</strong>は「残り兵力」、<strong>左の縦緑バー</strong>は「塹壕（防御ボーナス最大＋25%）」です。</p></div><div class="help-step"><h3>1. 最初に作戦を決める</h3><p>北翼突破・両翼展開・南翼突破から選ぶと、機動隊・歩兵・予備に任務が入ります。「作戦開始」でリアルタイムに進行。時間ごとの強制停止はありません。各隊の任務はいつでも上書きできます。</p></div><div class="help-step"><h3>2. 各隊に目標を託す</h3><p>地図下の隊ボタンを選び、「制圧・迂回・防衛」を選んで目標をタップ。制圧は目標を取り、その周辺を防衛します。迂回は敵のいるマスを避けます。防衛は指定地点の周辺に対応し、遠い敵を追いません。待機中の部隊は自動で塹壕を構築し防御力が最大＋25%上がります。</p></div><div class="help-step"><h3>3. 判断が必要なときに介入</h3><p>部隊は組織率が下がると安全な場所へ後退し、回復後に元の任務へ復帰します。孤立した先遣隊は「緊急空輸（25 CP）」で24時間補給を維持でき、その間に補給路を奪回できます。補給路を誰が奪回するか、予備をどこへ送るかは指揮官の判断です。</p></div><div class="help-step"><h3>動く戦況を見届ける</h3><p>標準速度では1時間が実時間0.7秒。平地の機甲は約8秒、歩兵は約16秒で1マス進みます。×2も選べます。「危機停止」は首都に敵が迫る、または2部隊以上の補給が切れると一時停止します。OFFにもできます。単なる移動完了や日付変更では止まりません。</p></div><div class="help-step"><h3>包囲を決める</h3><p>歩兵で敵の移動を拘束し、機動隊を迂回させ、首都への領地接続を切ります。補給の急所マスにカーソルを合わせると、孤立する敵師団が強調表示されます。補給途絶は攻撃・防御・速度を30%へ低下。重砲は攻撃参加で地形防御を無効化し、塹壕も大きく削ります。敵首都を補給下で24時間守るか、全敵師団を倒せば勝利です。</p></div><div class="help-step"><h3>考える時間は自分で取れる</h3><p>いつでも一時停止して指示できます。停止中の指示は「戻す」で取り消し可能。進行を再開すると取り消し履歴は確定します。練習モードは敵の現在の予定ルートを表示し、最初の48時間は敵が守備を続けます。予定は敵の次の判断で変わります。</p></div><p class="help-keys"><kbd>Space</kbd> 停止 / 再開　<kbd>Z</kbd> 停止中の指示を戻す　<kbd>X</kbd> 任務解除・停止　<kbd>S</kbd> 補給線<br>Shift＋目標 / 「経由点」：直接移動のルート追加。空白のドラッグで地図移動、2本指で拡大。画面を離れると自動停止します。</p></dialog>
 <dialog id="plan-dialog"><div class="dialog-head"><h2>主攻を決める</h2><button class="icon-btn" data-close aria-label="閉じる">×</button></div><p class="tiny muted">選ぶと全部隊の任務を更新します。各隊の目標は、あとから個別に変えられます。</p><div class="plan-cards"><button data-live-plan="NORTH"><b>北翼突破</b><small>第1機動隊は敵の背後へ迂回。第2は南の拠点、歩兵は中央、予備は補給路を守る。</small></button><button data-live-plan="BALANCED"><b>両翼展開</b><small>機動隊で両翼の中継拠点を確保。戦況を見て、どちらを主攻にするか決める。</small></button><button data-live-plan="SOUTH"><b>南翼突破</b><small>第2機動隊は敵の背後へ迂回。第1は北の拠点、歩兵は中央、予備は補給路を守る。</small></button></div></dialog>
 <dialog id="roster-dialog"><div class="dialog-head"><h2>配備部隊</h2><button class="icon-btn" data-close aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button></div><button id="mobile-waypoint" class="soft-btn" aria-pressed="false" style="width:100%;margin-bottom:14px">経由点を追加：OFF</button><div id="mobile-roster" class="roster-list"></div></dialog>
 <div id="toast" class="toast" role="status"></div>
@@ -712,11 +717,20 @@ const PocketBlitz = (() => {
     c.capitalAlert=danger;c.cutIds=cut;
     if(reason){c.alertCooldown=s.tick;addEvent(s,reason,'alert');if(c.autoPause)c.pauseRequest=reason;}
   }
+  function dailyConfig(dateStr){
+    const clean=/^\d{4}-\d{2}-\d{2}$/.test(dateStr||'')?dateStr:'2026-12-30';
+    const dayNum=Math.max(1,Math.floor((Date.parse(clean+'T00:00:00Z')-Date.parse('2026-12-30T00:00:00Z'))/86400000)+1);
+    const seed='DAILY-'+clean.replace(/-/g,''),h=hash(seed);
+    const maps=['PLAINS','FOREST','CORRIDOR','RANDOM'],docs=['BLITZ','FIREPOWER','INFILTRATION'],ais=['NORMAL','NORMAL','MASTER'];
+    return{dayNum,dateStr:clean,config:{map:maps[h%maps.length],doc:docs[Math.floor(h/7)%docs.length],ai:ais[Math.floor(h/23)%ais.length],plan:'BALANCED',seed}};
+  }
   function report(s){
     const killed=s.kpi.combat+s.kpi.pocket,loss=s.loss.ALLY;
     const kd=loss>0?killed/loss:killed>0?Infinity:0,pocket=killed>0?s.kpi.pocket/killed:0;
     const speedScore=s.tick<=180?40:s.tick<=300?25:10,kdScore=kd>=5?35:kd>=2.5?20:10,pocketScore=pocket>=.5?25:pocket>=.25?15:0,score=speedScore+kdScore+pocketScore;
-    return{kd,pocket,killed,loss,score,speedScore,kdScore,pocketScore,rank:!s.finished?'—':s.winner==='ALLY'?(score>=80?'S':score>=55?'A':'B'):s.winner==='DRAW'?'B':'C'};
+    const rank=!s.finished?'—':s.winner==='ALLY'?(score>=80?'S':score>=55?'A':'B'):s.winner==='DRAW'?'B':'C';
+    const title=!s.finished?'指揮中':s.winner==='ALLY'?(rank==='S'?'元帥':rank==='A'?'大佐':'少佐'):s.winner==='DRAW'?'大尉':'少尉';
+    return{kd,pocket,killed,loss,score,speedScore,kdScore,pocketScore,rank,title};
   }
   function serialize(s){
     return JSON.stringify({version:7,missions:s.missions,nextMission:s.nextMission,command:s.command,config:s.config,units:s.units,owners:s.cells.map(h=>h.owner),tick:s.tick,cp:s.cp,blitz:s.blitz,reinf:s.reinf,lastReinf:s.lastReinf,nextUid:s.nextUid,nextPocket:s.nextPocket,pockets:s.pockets,received:s.received,loss:s.loss,kpi:s.kpi,awards:s.awards,events:s.events,eventSeq:s.eventSeq,finished:s.finished,winner:s.winner,reason:s.reason,holds:s.holds,aiMessage:s.aiMessage,markers:s.markers,history:s.history});
@@ -750,7 +764,7 @@ const PocketBlitz = (() => {
     for(const u of s.units){if(u.mission&&!s.missions.some(m=>m.id===u.mission&&m.uids.includes(u.id)))throw Error('Invalid mission reference');u.recovering=!!u.recovering;}
     refreshSupply(s,false);intentions(s);return s;
   }
-  return{COLS,ROWS,R,DX,W,H,CAPTURE_HOURS,ENTRENCH_MAX_DEF,AIRDROP_HOURS,GROUPS,MISSION_TYPES,PLANS,T,U,MAPS,DOCS,TEAMS,id,at,home,loc,pos,mirror,pass,clamp,hash,random,shuffled,neighbors,distance,unitAt,unitById,scenario,findPath,refreshSupply,criticalTiles,order,groupOrder,forecast,halt,speed,attackPower,defensePower,step,assignMission,updateMissions,applyBattlePlan,detachMission,checkAlerts,ai,costs,blitz,reinforcement,airdropSupply,report,serialize,restore,checkVictory,intentions,resolve,loseMen,safeWithdrawal};
+  return{COLS,ROWS,R,DX,W,H,CAPTURE_HOURS,ENTRENCH_MAX_DEF,AIRDROP_HOURS,GROUPS,MISSION_TYPES,PLANS,T,U,MAPS,DOCS,TEAMS,id,at,home,loc,pos,mirror,pass,clamp,hash,random,shuffled,neighbors,distance,unitAt,unitById,scenario,dailyConfig,findPath,refreshSupply,criticalTiles,order,groupOrder,forecast,halt,speed,attackPower,defensePower,step,assignMission,updateMissions,applyBattlePlan,detachMission,checkAlerts,ai,costs,blitz,reinforcement,airdropSupply,report,serialize,restore,checkVictory,intentions,resolve,loseMen,safeWithdrawal};
 })();
 globalThis.PocketBlitz=PocketBlitz;
 </script>
@@ -840,7 +854,21 @@ globalThis.PocketBlitz=PocketBlitz;
     if(name==='game'){requestAnimationFrame(()=>{resizeGame();updateUI();});}
     else if(name==='setup'){updateRecords();$('continue').hidden=!(game&&!game.finished||storedSave);$('continue').textContent=game&&!game.finished?'現在の作戦へ戻る':'中断した作戦を再開';requestAnimationFrame(drawPreview);}
   }
-  function updateRecords(){const rec=records[config.map+'|'+config.ai+'|'+config.doc]||{};$('rec-rank').textContent=rec.rank||'—';$('rec-time').textContent=rec.hours!==undefined?`${rec.hours} h`:'—';$('rec-kd').textContent=rec.kd!==undefined?(rec.kd==='Infinity'?'∞':Number(rec.kd).toFixed(1)):'—';}
+  function todayJst(){return new Date(Date.now()+9*3600000).toISOString().slice(0,10);}
+  function dailyInfo(seed){
+    const m=/^DAILY-(\d{4})(\d{2})(\d{2})$/.exec(seed||'');
+    return m?B.dailyConfig(`${m[1]}-${m[2]}-${m[3]}`):null;
+  }
+  function updateDailyUI(){
+    const d=B.dailyConfig(todayJst()),rec=records['DAILY|'+d.dateStr];
+    const mLabel={PLAINS:'平原',FOREST:'森林',CORRIDOR:'山岳回廊',RANDOM:'ランダム'}[d.config.map]||d.config.map;
+    const aLabel={GUIDED:'練習',NORMAL:'標準',MASTER:'上級'}[d.config.ai]||d.config.ai;
+    const dLabel=B.DOCS[d.config.doc]?.name||d.config.doc;
+    if($('daily-title'))$('daily-title').textContent=`📅 本日のデイリー作戦 #${d.dayNum}`;
+    if($('daily-sub'))$('daily-sub').textContent=`${mLabel} / ${aLabel} / ${dLabel}（${d.dateStr}）`;
+    if($('daily-best'))$('daily-best').textContent=rec?`最高 ${rec.rank}・${rec.title||''} (${rec.hours}h)`:'未挑戦';
+  }
+  function updateRecords(){const rec=records[config.map+'|'+config.ai+'|'+config.doc]||{};$('rec-rank').textContent=rec.rank||'—';$('rec-time').textContent=rec.hours!==undefined?`${rec.hours} h`:'—';$('rec-kd').textContent=rec.kd!==undefined?(rec.kd==='Infinity'?'∞':Number(rec.kd).toFixed(1)):'—';updateDailyUI();}
   function updateSetup(){
     $('seed').value=config.seed;$$('[data-map]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.map===config.map)));$$('[data-doc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.doc===config.doc)));$$('[data-ai]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ai===config.ai)));
     $('preview-title').textContent=B.MAPS[config.map];$('map-description').textContent=descriptions[config.map];
@@ -968,6 +996,12 @@ globalThis.PocketBlitz=PocketBlitz;
     const r=B.report(game),key=game.config.map+'|'+game.config.ai+'|'+game.config.doc,old=records[key]||{},rankOrder={S:3,A:2,B:1,C:0};
     records[key]={rank:!old.rank||rankOrder[r.rank]>rankOrder[old.rank]?r.rank:old.rank,hours:Math.min(old.hours??Infinity,game.tick),kd:Math.max(old.kd==='Infinity'?Infinity:Number(old.kd)||0,r.kd)};
     if(!Number.isFinite(records[key].kd))records[key].kd='Infinity';
+    const d=dailyInfo(game.config.seed);
+    if(d){
+      const dKey='DAILY|'+d.dateStr,dOld=records[dKey]||{};
+      const better=!dOld.rank||rankOrder[r.rank]>rankOrder[dOld.rank]||(rankOrder[r.rank]===rankOrder[dOld.rank]&&r.score>(dOld.score||0));
+      records[dKey]={rank:better?r.rank:dOld.rank,title:better?r.title:dOld.title,score:Math.max(dOld.score||0,r.score),hours:Math.min(dOld.hours??Infinity,game.tick)};
+    }
     try{localStorage.setItem('pb_records_v6',JSON.stringify(records));}catch{/* Current result remains available. */}
   }
   function drawReportChart(s){
@@ -993,17 +1027,18 @@ globalThis.PocketBlitz=PocketBlitz;
     plot('enemyMen',COLORS.ENEMY);plot('allyMen',COLORS.ALLY);
   }
   function showReport(){
-    if(!game)return;setSpeed(0);const s=game,r=B.report(s),win=s.winner==='ALLY',finished=s.finished;
-    $('report-code').textContent=s.config.seed;$('report-title').textContent=!finished?'SITUATION REPORT':win?'OPERATION COMPLETE':s.winner==='DRAW'?'STALEMATE':'OPERATION FAILED';
+    if(!game)return;setSpeed(0);const s=game,r=B.report(s),win=s.winner==='ALLY',finished=s.finished,d=dailyInfo(s.config.seed);
+    $('report-code').textContent=d?`DAILY #${d.dayNum} · ${s.config.seed}`:s.config.seed;$('report-title').textContent=!finished?'SITUATION REPORT':win?'OPERATION COMPLETE':s.winner==='DRAW'?'STALEMATE':'OPERATION FAILED';
     $('report-title').style.color=!finished?'var(--ink)':win?'var(--blue)':'var(--red)';$('report-subtitle').textContent=finished?s.reason:'戦況を一時停止しています。戦場に戻って次の一手を指示できます。';
     $('report-rank').textContent=r.rank;
+    if($('report-rank-title'))$('report-rank-title').textContent=r.title;
     let lead='作戦継続中。次の突破口を見つけよう。',detail='包囲率を高めるには、敵の組織率を崩す前に退路を塞ぎましょう。';
     if(finished&&win){lead=r.rank==='S'?'突破、遮断、包囲。見事な作戦です。':r.rank==='A'?'戦線を動かし、作戦目標を達成。':'作戦成功。次は、より小さな損害で。';detail=r.pocket<.25?'次の課題：正面の消耗戦を減らし、敵の背後を押さえて包囲撃破を増やそう。':r.kd<2.5?'次の課題：単独の正面攻撃を避け、砲兵支援と多方向攻撃を組み合わせよう。':s.tick>300?'次の課題：歩兵が敵を拘束している間に、機動部隊を先へ進めよう。':'補給路を守りながら包囲を閉じた判断が、戦果につながりました。';}
     if(finished&&!win){lead='敗因を一つ変えて、同じ戦場へ。';detail=s.reason.includes('首都')?'自軍首都と、機動部隊の背後の通路に守備を残しましょう。':'孤立した部隊は急速に弱くなります。補給路の守備と、緊急空輸や早めの後退を活用しましょう。';}
     $('report-feedback').replaceChildren(document.createTextNode(lead));const small=document.createElement('small');small.textContent=detail;$('report-feedback').append(small);
     $('kpi-time').textContent=s.tick+' h';$('kpi-time-detail').textContent=`${Math.floor(s.tick/24)}日 ${s.tick%24}時間`;$('kpi-kd').textContent=(r.kd===Infinity?'∞':r.kd.toFixed(1))+' : 1';$('kpi-loss').textContent=`敵 ${format(r.killed)} / 自軍 ${format(r.loss)} 名`;
     $('kpi-pocket').textContent=Math.round(r.pocket*100)+'%';$('kpi-pocket-men').textContent=format(s.kpi.pocket)+' 名を包囲撃破';$('kpi-max').textContent=format(s.kpi.maxPocket)+' 名';
-    $('report-score').textContent=finished&&win?`速度 ${r.speedScore}/40 ＋ 損害交換比 ${r.kdScore}/35 ＋ 包囲 ${r.pocketScore}/25 ＝ ${r.score}点（S:80点 / A:55点）`:'戦績への記録は勝利時のみ。損失ゼロの場合の交換比は∞として扱います。';
+    $('report-score').textContent=finished&&win?`階級：${r.title}（ランク${r.rank}）｜速度 ${r.speedScore}/40 ＋ 損害比 ${r.kdScore}/35 ＋ 包囲 ${r.pocketScore}/25 ＝ ${r.score}点`:'戦績への記録は勝利時のみ。損失ゼロの場合の交換比は∞として扱います。';
     $('report-resume').hidden=finished;recordWin();save();changeScreen('report');requestAnimationFrame(()=>drawReportChart(s));
   }
   // ------------------------- Canvas renderer -------------------------
@@ -1051,11 +1086,11 @@ globalThis.PocketBlitz=PocketBlitz;
     }else if(u.type==='ARM'){context.beginPath();context.ellipse(p.x,p.y,ww*.28,hh*.29,0,0,Math.PI*2);context.stroke();}
     else{context.beginPath();context.arc(p.x,p.y,ww*.1,0,Math.PI*2);context.fill();}
     if(mini)return;
-    if((u.entrench||0)>=20){const eh=hh*(u.entrench/100);context.fillStyle='#a5cc85';context.fillRect(p.x-ww/2-3,p.y+hh/2-eh,2,eh);}
-    context.fillStyle='#0f1b1c';context.fillRect(p.x-ww/2,p.y+hh/2+3,ww,5);
-    context.fillStyle=COLORS.ALLY;context.fillRect(p.x-ww/2,p.y+hh/2+3,ww*u.org/100,2);
-    context.fillStyle=COLORS.NEUTRAL;context.fillRect(p.x-ww/2,p.y+hh/2+6,ww*u.str/100,1.5);
-    if(u.move>0){context.fillStyle=col;context.fillRect(p.x-ww/2,p.y-hh/2-4,ww*u.move/100,2);}
+    if((u.entrench||0)>=20){const eh=hh*(u.entrench/100);context.fillStyle='#0f1b1c';context.fillRect(p.x-ww/2-4,p.y-hh/2,3,hh);context.fillStyle='#a5cc85';context.fillRect(p.x-ww/2-3.5,p.y+hh/2-eh,2,eh);}
+    context.fillStyle='#0f1b1c';context.fillRect(p.x-ww/2,p.y+hh/2+2.5,ww,6.5);
+    context.fillStyle=u.org>=45?'#6ce5c2':u.org>=25?'#e7cf8e':'#f08575';context.fillRect(p.x-ww/2,p.y+hh/2+3,ww*u.org/100,2.5);
+    context.fillStyle='#e5a95c';context.fillRect(p.x-ww/2,p.y+hh/2+6.5,ww*u.str/100,2);
+    if(u.move>0){context.fillStyle='#0f1b1c';context.fillRect(p.x-ww/2,p.y-hh/2-5,ww,3.5);context.fillStyle='#edf1df';context.fillRect(p.x-ww/2,p.y-hh/2-4.5,ww*u.move/100,2.5);}
     if(!u.supplied||u.pinned){context.beginPath();context.arc(p.x+ww/2,p.y-hh/2,5,0,Math.PI*2);context.fillStyle=!u.supplied?'#b45043':'#a98340';context.fill();context.fillStyle='#fff5d9';context.font='bold 8px sans-serif';context.textAlign='center';context.textBaseline='middle';context.fillText('!',p.x+ww/2,p.y-hh/2+.5);}
   }
   function pathLine(context,s,start,route,v,color,width,dashed=false){
@@ -1210,15 +1245,81 @@ globalThis.PocketBlitz=PocketBlitz;
     return `${base}?${q.toString()}`;
   }
   function buildShareText(s){
-    const r=B.report(s),win=s.winner==='ALLY',finished=s.finished;
-    const status=!finished?'作戦途中':win?`勝利 / ランク${r.rank}`:s.winner==='DRAW'?'引き分け':'敗北';
+    const r=B.report(s),win=s.winner==='ALLY',finished=s.finished,d=dailyInfo(s.config.seed);
+    const prefix=d?`POCKET BLITZ デイリー作戦 #${d.dayNum}`:'POCKET BLITZ';
+    const status=!finished?'作戦途中':win?`勝利 / ランク${r.rank}・${r.title}`:s.winner==='DRAW'?`引き分け / ${r.title}`:`敗北 / ${r.title}`;
     const pct=Math.round(r.pocket*100);
     const pBlocks=Math.min(5,Math.round(r.pocket*5));
     const grid=win?'🟨'.repeat(pBlocks)+'🟦'.repeat(5-pBlocks):'🟦'.repeat(Math.min(4,Math.round((r.killed/(r.killed+110000))*5)))+'🟥'.repeat(5-Math.min(4,Math.round((r.killed/(r.killed+110000))*5)));
     const kd=r.kd===Infinity?'∞':r.kd.toFixed(1);
     const cta=win?'同じ戦場で勝てる？ 👇':'この戦場でリベンジ求む 👇';
     const mapName=MAP_LABEL[s.config.map]||B.MAPS[s.config.map]||s.config.map;
-    return `POCKET BLITZ【${status}】\n${grid} 包囲殲滅 ${pct}%（最大 ${format(s.kpi.maxPocket)}名）\n⏱ ${s.tick}h / 損害比 ${kd}:1 / ${mapName}（${AI_LABEL[s.config.ai]||s.config.ai}）\n${cta}\n${buildChallengeUrl(s)}\n#POCKETBLITZ`;
+    return `${prefix}【${status}】\n${grid} 包囲殲滅 ${pct}%（最大 ${format(s.kpi.maxPocket)}名）\n⏱ ${s.tick}h / 損害比 ${kd}:1 / ${mapName}（${AI_LABEL[s.config.ai]||s.config.ai}）\n${cta}\n${buildChallengeUrl(s)}\n#POCKETBLITZ`;
+  }
+  function renderResultCard(s){
+    const c=document.createElement('canvas');c.width=1200;c.height=630;const g=c.getContext('2d');
+    const r=B.report(s),win=s.winner==='ALLY',finished=s.finished,d=dailyInfo(s.config.seed);
+    const bg=g.createLinearGradient(0,0,1200,630);bg.addColorStop(0,'#0c1316');bg.addColorStop(.55,'#131e22');bg.addColorStop(1,'#0e171a');
+    g.fillStyle=bg;g.fillRect(0,0,1200,630);
+    g.strokeStyle='rgba(114,217,203,0.06)';g.lineWidth=1;
+    for(let row=0;row<10;row++)for(let col=0;col<15;col++){const x=40+col*82+(row%2?41:0),y=36+row*68;hexPath(g,{x,y},42,false);g.stroke();}
+    g.strokeStyle='#344447';g.lineWidth=2;g.strokeRect(18,18,1164,594);
+    g.fillStyle='#e7cf8e';g.font='700 16px monospace';g.fillText('ϟ POCKET BLITZ  ·  AFTER ACTION REPORT',52,62);
+    g.textAlign='right';g.fillStyle='#a7b6b1';g.fillText(d?`DAILY OPERATION #${d.dayNum} (${d.dateStr})`:`OPERATION ${s.config.seed}`,1148,62);g.textAlign='left';
+    const titleText=!finished?'SITUATION REPORT':win?'OPERATION COMPLETE':s.winner==='DRAW'?'STALEMATE':'OPERATION FAILED';
+    g.fillStyle=!finished?'#edf1df':win?'#72d9cb':'#f08575';g.font='900 46px sans-serif';g.fillText(titleText,52,126);
+    const mapName=MAP_LABEL[s.config.map]||s.config.map;
+    g.fillStyle='#a7b6b1';g.font='600 18px sans-serif';g.fillText(`${mapName} / ${AI_LABEL[s.config.ai]||s.config.ai} / ${B.DOCS[s.config.doc]?.name||s.config.doc} — ${s.reason||'作戦進行中'}`,52,162);
+    // Rank box
+    g.fillStyle='#192528';g.strokeStyle='#e7cf8e88';g.lineWidth=2;g.fillRect(928,90,220,118);g.strokeRect(928,90,220,118);
+    g.fillStyle='#e7cf8e';g.font='900 66px monospace';g.textAlign='center';g.fillText(r.rank,1000,164);
+    g.fillStyle='#edf1df';g.font='800 26px sans-serif';g.fillText(r.title,1084,145);
+    g.fillStyle='#a7b6b1';g.font='700 15px monospace';g.fillText(finished&&win?`${r.score}/100 pt`:`${s.tick}h`,1084,178);g.textAlign='left';
+    // KPI cards
+    const kpis=[
+      ['作戦経過時間',`${s.tick} h`,`${Math.floor(s.tick/24)}日 ${s.tick%24}時間`],
+      ['損害交換比',`${r.kd===Infinity?'∞':r.kd.toFixed(1)} : 1`,`敵 ${format(r.killed)} / 自軍 ${format(r.loss)}`],
+      ['包囲殲滅率',`${Math.round(r.pocket*100)}%`,`${format(s.kpi.pocket)} 名を包囲撃破`],
+      ['最大ポケット',`${format(s.kpi.maxPocket)} 名`,`単独孤立地域の累計`]
+    ];
+    kpis.forEach(([k,v,sub],i)=>{
+      const x=52+i*278,y=226,w=262,h=118;
+      g.fillStyle='#142023';g.strokeStyle='#2f4144';g.lineWidth=1.5;g.fillRect(x,y,w,h);g.strokeRect(x,y,w,h);
+      g.fillStyle='#8fa6a0';g.font='600 14px sans-serif';g.fillText(k,x+18,y+30);
+      g.fillStyle='#edf1df';g.font='800 30px monospace';g.fillText(v,x+18,y+72);
+      g.fillStyle='#a7b6b1';g.font='500 13px sans-serif';g.fillText(sub,x+18,y+100);
+    });
+    // Timeline chart
+    const cx=52,cy=366,cw=1096,ch=188;
+    g.fillStyle='#121c1f';g.strokeStyle='#2f4144';g.fillRect(cx,cy,cw,ch);g.strokeRect(cx,cy,cw,ch);
+    g.fillStyle='#a7b6b1';g.font='600 14px sans-serif';g.fillText('戦況推移（総兵力）',cx+18,cy+28);
+    g.fillStyle='#72d9cb';g.fillRect(cx+cw-180,cy+18,12,12);g.fillStyle='#edf1df';g.fillText('自軍',cx+cw-162,cy+29);
+    g.fillStyle='#f08575';g.fillRect(cx+cw-104,cy+18,12,12);g.fillStyle='#edf1df';g.fillText('敵軍',cx+cw-86,cy+29);
+    const hist=s.history&&s.history.length?s.history:[{tick:0,allyMen:s.received.ALLY,enemyMen:s.received.ENEMY}];
+    const maxTick=Math.max(12,hist.at(-1).tick),maxMen=Math.max(10000,...hist.flatMap(p=>[p.allyMen,p.enemyMen]));
+    const px=cx+64,py=cy+46,pw=cw-92,ph=ch-76;
+    g.strokeStyle='#273639';g.lineWidth=1;
+    for(let i=0;i<=2;i++){const yy=py+ph*i/2;g.beginPath();g.moveTo(px,yy);g.lineTo(px+pw,yy);g.stroke();}
+    g.fillStyle='#748a85';g.font='12px monospace';g.textAlign='right';
+    g.fillText(Math.round(maxMen/1000)+'k',px-10,py+4);g.fillText(Math.round(maxMen/2000)+'k',px-10,py+ph/2+4);g.fillText('0',px-10,py+ph+4);
+    g.textAlign='center';g.fillText('0h',px,py+ph+20);g.fillText(Math.round(maxTick/2)+'h',px+pw/2,py+ph+20);g.fillText(maxTick+'h',px+pw,py+ph+20);g.textAlign='left';
+    const plot=(key,color)=>{
+      g.beginPath();hist.forEach((pt,i)=>{const x=px+(pt.tick/maxTick)*pw,y=py+ph*(1-pt[key]/maxMen);i?g.lineTo(x,y):g.moveTo(x,y);});
+      g.strokeStyle=color;g.lineWidth=3.5;g.stroke();
+      const last=hist.at(-1),lx=px+(last.tick/maxTick)*pw,ly=py+ph*(1-last[key]/maxMen);
+      g.beginPath();g.arc(lx,ly,5,0,Math.PI*2);g.fillStyle=color;g.fill();
+    };
+    plot('enemyMen','#f08575');plot('allyMen','#72d9cb');
+    g.fillStyle='#e7cf8e';g.font='700 15px sans-serif';g.fillText('囲め。断て。溶かせ。 — 3分で決まる包囲戦',52,588);
+    g.textAlign='right';g.fillStyle='#8fa6a0';g.font='600 14px monospace';g.fillText('strategy-game.pocket-blitz.workers.dev',1148,588);g.textAlign='left';
+    return c;
+  }
+  function downloadResultCard(s){
+    try{
+      const c=renderResultCard(s),a=document.createElement('a');
+      a.href=c.toDataURL('image/png');a.download=`pocket-blitz-${s.config.seed.toLowerCase()}.png`;
+      document.body.append(a);a.click();a.remove();toast('結果カード画像（PNG）を保存しました！');
+    }catch{toast('画像の保存に失敗しました。');}
   }
   function applyChallengeParams(){
     try{
@@ -1231,8 +1332,8 @@ globalThis.PocketBlitz=PocketBlitz;
       if(a&&AI_LABEL[a])config.ai=a;
       if(d&&B.DOCS[d])config.doc=d;
       if(p&&B.PLANS[p])config.plan=p;
-      const banner=$('challenge-banner'),txt=$('challenge-text');
-      if(banner&&txt){txt.textContent=`挑戦状を受信：作戦コード ${config.seed}（${AI_LABEL[config.ai]}）— 同じ戦場で勝負！`;banner.hidden=false;}
+      const banner=$('challenge-banner'),txt=$('challenge-text'),di=dailyInfo(config.seed);
+      if(banner&&txt){txt.textContent=di?`デイリー作戦 #${di.dayNum}（${AI_LABEL[config.ai]}）— 同じ戦場でスコア勝負！`:`挑戦状を受信：作戦コード ${config.seed}（${AI_LABEL[config.ai]}）— 同じ戦場で勝負！`;banner.hidden=false;}
     }catch{}
   }
   function copyText(text){
@@ -1240,6 +1341,7 @@ globalThis.PocketBlitz=PocketBlitz;
     try{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return Promise.resolve(ok);}catch{return Promise.resolve(false);}
   }
   $('quick-launch').addEventListener('click',()=>{if(game&&!game.finished&&game.tick>0&&!confirm('現在の作戦を終了して、新しい作戦に即出撃しますか？'))return;start(null,true);});
+  $('daily-launch').addEventListener('click',()=>{if(game&&!game.finished&&game.tick>0&&!confirm('現在の作戦を終了して、本日のデイリー作戦に出撃しますか？'))return;const d=B.dailyConfig(todayJst());config={...d.config};updateSetup();start(null,true);$('field-message').textContent=`デイリー作戦 #${d.dayNum} 出撃！全員同じ戦場でスコアを競おう。`;});
   $('launch').addEventListener('click',()=>{if(game&&!game.finished&&game.tick>0&&!confirm('現在の作戦を終了して、新しい作戦を開始しますか？'))return;start(null,false);});
   $('continue').addEventListener('click',()=>{if(game&&!game.finished){changeScreen('game');setSpeed(0);}else if(storedSave){try{start(B.restore(storedSave));}catch{storedSave=null;$('continue').hidden=true;toast('保存データを読み込めませんでした。新しい作戦を開始してください。');}}});
   $('back-setup').addEventListener('click',()=>{changeScreen('setup');updateSetup();});$('run-toggle').addEventListener('click',()=>{setSpeed(speed?0:pace);updateUI();});$('pace-toggle').addEventListener('click',()=>{pace=pace===1?2:1;if(speed)setSpeed(pace);syncCommandUI();});$('auto-pause').addEventListener('click',()=>{if(game){game.command.autoPause=!game.command.autoPause;game.command.pauseRequest=null;syncCommandUI();save();}});$('undo-order').addEventListener('click',undoOrder);
@@ -1263,6 +1365,7 @@ globalThis.PocketBlitz=PocketBlitz;
   $('sound-toggle').addEventListener('click',()=>{muted=!muted;syncSound();try{localStorage.setItem('pb_sound_v4',muted?'off':'on');}catch{}sound();});
   $('report-button').addEventListener('click',showReport);$('report-resume').addEventListener('click',()=>{changeScreen('game');setSpeed(0);});
   $('share-x').addEventListener('click',()=>{if(!game)return;const text=buildShareText(game);window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');});
+  $('share-image').addEventListener('click',()=>{if(game)downloadResultCard(game);});
   $('share-copy').addEventListener('click',()=>{if(!game)return;copyText(buildShareText(game)).then(ok=>toast(ok?'戦果テキストをコピーしました！':'コピーに失敗しました。'));});
   $('replay').addEventListener('click',()=>{if(game)config={...game.config};start();});$('new-battle').addEventListener('click',()=>{config.seed=newSeed();$('challenge-banner').hidden=true;changeScreen('setup');updateSetup();});
   $('zoom-in').addEventListener('click',()=>zoomTo(camera.zoom+.3));$('zoom-out').addEventListener('click',()=>zoomTo(camera.zoom-.3));$('zoom-fit').addEventListener('click',()=>{camera={zoom:1,x:0,y:0};configureView();});

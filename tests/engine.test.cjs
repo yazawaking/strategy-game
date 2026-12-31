@@ -158,4 +158,29 @@ test('report: returns military rank titles for victory, draw, defeat, and in-pro
   assert.equal(B.report(s).title, '少尉');
 });
 
+test('tutorialScenario: deterministic, 1-order supply cut achieves encirclement victory and roundtrips save', () => {
+  const s = B.tutorialScenario();
+  const s2 = B.tutorialScenario();
+  assert.equal(B.serialize(s), B.serialize(s2), 'tutorialScenario must be deterministic');
+  assert.ok(s.units.every(u => u.supplied), 'All tutorial units must start supplied');
+  const crit = B.criticalTiles(s, 'ENEMY').find(x => x.cell === s.config.tutorialTarget);
+  assert.ok(crit && crit.count === 2, 'Tutorial target must be a 2-division enemy chokepoint');
+
+  const arm = s.units.find(u => u.team === 'ALLY' && u.type === 'ARM');
+  assert.ok(arm, 'Player ARM unit must exist');
+  const res = B.order(s, arm.id, s.config.tutorialTarget);
+  assert.ok(res.ok, 'Order to tutorial chokepoint must succeed');
+
+  let sawCut = false;
+  for (let i = 0; i < 90 && !s.finished; i++) {
+    B.step(s);
+    if (s.units.some(u => u.team === 'ENEMY' && !u.supplied)) sawCut = true;
+  }
+  assert.ok(sawCut, 'Enemy vanguard must lose supply after chokepoint capture');
+  assert.ok(s.finished && s.winner === 'ALLY' && s.kpi.shattered >= 1, 'Tutorial must finish with ALLY encirclement victory');
+
+  const raw = B.serialize(s);
+  assert.equal(B.serialize(B.restore(raw)), raw, 'Tutorial save/restore must roundtrip');
+});
+
 console.log(`\nAll ${passed} tests passed.`);

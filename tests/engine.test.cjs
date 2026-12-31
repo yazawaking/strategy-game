@@ -183,4 +183,31 @@ test('tutorialScenario: deterministic, 1-order supply cut achieves encirclement 
   assert.equal(B.serialize(B.restore(raw)), raw, 'Tutorial save/restore must roundtrip');
 });
 
+test('commanderReact: emits deterministic panicked radio dialogue on supply cut, blitz, and encirclement kill', () => {
+  const s = B.tutorialScenario();
+  // Activating player blitz triggers shock radio reaction
+  assert.equal(B.blitz(s, 'ALLY'), true);
+  assert.ok(s.radio && s.radio.kind === 'ally_blitz' && s.radio.mood === 'shock', 'Blitz should trigger shock radio');
+  assert.ok(s.events.some(e => e.type === 'radio' && e.text.includes('敵将「')), 'Radio event should be recorded');
+
+  // Ordering ARM to tutorial chokepoint cuts 2 enemy units -> overrides lower-priority radio with pocket_multi (panic)
+  const arm = s.units.find(u => u.team === 'ALLY' && u.type === 'ARM');
+  B.order(s, arm.id, s.config.tutorialTarget);
+  let sawMultiPanic = false, sawKillPanic = false;
+  for (let i = 0; i < 90 && !s.finished; i++) {
+    B.step(s);
+    if (s.radio?.kind === 'pocket_multi' && s.radio.mood === 'panic') sawMultiPanic = true;
+    if (s.radio?.kind === 'pocket_kill' && s.radio.mood === 'panic') sawKillPanic = true;
+  }
+  assert.ok(sawMultiPanic, 'Cutting 2+ enemy divisions must trigger pocket_multi panic radio');
+  assert.ok(sawKillPanic, 'Destroying encircled enemy division must trigger pocket_kill panic radio');
+
+  // Save compatibility when radio is missing (legacy v7/v6 saves)
+  const obj = JSON.parse(B.serialize(s));
+  delete obj.radio;
+  const restored = B.restore(JSON.stringify(obj));
+  assert.equal(restored.radio, null, 'Missing radio field in save must cleanly default to null');
+});
+
 console.log(`\nAll ${passed} tests passed.`);
+

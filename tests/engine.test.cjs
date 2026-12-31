@@ -131,4 +131,31 @@ test('manpower conservation invariant holds across 120 ticks of Master AI playou
   assert.ok(Math.abs(enemyKpi - s.loss.ENEMY) < 1, 'Enemy KPI total must equal enemy loss');
 });
 
+test('dailyConfig: deterministic per date, sequential dayNum, valid scenario config', () => {
+  const d1 = B.dailyConfig('2026-12-30');
+  const d1Again = B.dailyConfig('2026-12-30');
+  const d2 = B.dailyConfig('2026-12-31');
+  assert.deepEqual(d1, d1Again, 'Same date must produce identical daily config');
+  assert.equal(d1.dayNum, 1);
+  assert.equal(d2.dayNum, 2);
+  assert.equal(d1.config.seed, 'DAILY-20261230');
+  assert.ok(B.MAPS[d1.config.map], 'Daily map must be valid');
+  assert.ok(B.DOCS[d1.config.doc], 'Daily doctrine must be valid');
+  const s = B.scenario(d1.config);
+  assert.equal(s.config.seed, 'DAILY-20261230');
+});
+
+test('report: returns military rank titles for victory, draw, defeat, and in-progress', () => {
+  const s = B.scenario({ map: 'PLAINS', doc: 'BLITZ', ai: 'NORMAL', plan: 'BALANCED', seed: 'RANK1' });
+  assert.equal(B.report(s).title, '指揮中');
+  s.finished = true; s.winner = 'ALLY'; s.tick = 100; s.kpi.pocket = 50000; s.kpi.combat = 10000; s.loss.ALLY = 5000;
+  const rS = B.report(s);
+  assert.equal(rS.rank, 'S');
+  assert.equal(rS.title, '元帥');
+  s.winner = 'DRAW';
+  assert.equal(B.report(s).title, '大尉');
+  s.winner = 'ENEMY';
+  assert.equal(B.report(s).title, '少尉');
+});
+
 console.log(`\nAll ${passed} tests passed.`);

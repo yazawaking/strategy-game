@@ -209,5 +209,20 @@ test('commanderReact: emits deterministic panicked radio dialogue on supply cut,
   assert.equal(restored.radio, null, 'Missing radio field in save must cleanly default to null');
 });
 
+test('applyBattlePlan: returns false safely in tutorial and succeeds for all plans in normal scenarios', () => {
+  const tut = B.tutorialScenario();
+  const before = B.serialize(tut);
+  assert.equal(B.applyBattlePlan(tut, 'NORTH'), false, 'applyBattlePlan must return false on tutorial');
+  assert.equal(B.applyBattlePlan(tut, 'BALANCED'), false, 'applyBattlePlan must return false on tutorial');
+  assert.equal(B.applyBattlePlan(tut, 'SOUTH'), false, 'applyBattlePlan must return false on tutorial');
+  assert.equal(B.serialize(tut), before, 'Tutorial state must remain completely untouched');
+
+  const s = B.scenario({ map: 'PLAINS', doc: 'BLITZ', ai: 'GUIDED', plan: 'BALANCED', seed: 'PLAN-SAFE-1' });
+  for (const plan of ['NORTH', 'BALANCED', 'SOUTH']) {
+    assert.equal(B.applyBattlePlan(s, plan), true, `applyBattlePlan(${plan}) must succeed on normal scenario`);
+    assert.equal(s.config.plan, plan);
+  }
+});
+
 console.log(`\nAll ${passed} tests passed.`);
 

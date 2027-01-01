@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://strategy-game.pocket-blitz.workers.dev/sitemap.xml

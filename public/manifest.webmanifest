@@ -1,0 +1,59 @@
+{
+  "name": "POCKET BLITZ — 3分リアルタイム包囲戦術",
+  "short_name": "POCKET BLITZ",
+  "description": "敵の補給線を断ち大軍を一気に包囲殲滅する、3分決着の無料ブラウザ戦術シミュレーション（RTS）。",
+  "lang": "ja",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101719",
+  "theme_color": "#11191c",
+  "categories": ["games", "strategy"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "本日のデイリー作戦",
+      "short_name": "デイリー",
+      "description": "今日の共通戦場へ即出撃してスコア競争",
+      "url": "/?mode=daily",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "今すぐ出撃",
+      "short_name": "即出撃",
+      "description": "通常戦場へ1タップで即出撃",
+      "url": "/?mode=quick",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

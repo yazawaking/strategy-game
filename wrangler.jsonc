@@ -1,9 +1,35 @@
 {
   "name": "strategy-game",
+  "main": "./worker.js",
   "compatibility_date": "2026-10-18",
   "assets": {
     "directory": "./public",
-    "html_handling": "none"
+    "html_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   },
-  "previews": {}
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LEADERBOARD",
+        "class_name": "LeaderboardDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["LeaderboardDO"]
+    }
+  ],
+  "previews": {
+    "durable_objects": {
+      "bindings": [
+        {
+          "name": "LEADERBOARD",
+          "class_name": "LeaderboardDO"
+        }
+      ]
+    }
+  }
 }

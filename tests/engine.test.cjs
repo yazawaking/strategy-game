@@ -224,5 +224,29 @@ test('applyBattlePlan: returns false safely in tutorial and succeeds for all pla
   }
 });
 
+test('report.battlePts: deterministic, zero unless ALLY victory, rewards speed, KD, and encirclement', () => {
+  const s = B.scenario({ map: 'PLAINS', doc: 'BLITZ', ai: 'NORMAL', plan: 'BALANCED', seed: 'PTS-TEST-1' });
+  assert.equal(B.report(s).battlePts, 0, 'Unfinished battle must have 0 battlePts');
+  s.finished = true; s.winner = 'ENEMY'; s.tick = 150; s.kpi.combat = 20000; s.kpi.pocket = 10000; s.loss.ALLY = 30000;
+  assert.equal(B.report(s).battlePts, 0, 'Defeat must have 0 battlePts');
+  s.winner = 'DRAW';
+  assert.equal(B.report(s).battlePts, 0, 'Draw must have 0 battlePts');
+
+  s.winner = 'ALLY'; s.tick = 260; s.kpi.combat = 40000; s.kpi.pocket = 10000; s.kpi.maxPocket = 5000; s.loss.ALLY = 20000;
+  const slow = B.report(s).battlePts;
+  s.tick = 120;
+  const fast = B.report(s).battlePts;
+  assert.ok(fast > slow, 'Faster victory must score strictly higher battlePts');
+
+  s.kpi.combat = 10000; s.kpi.pocket = 40000; s.kpi.maxPocket = 25000;
+  const highPocket = B.report(s).battlePts;
+  assert.ok(highPocket > fast, 'Higher encirclement ratio and maxPocket must score strictly higher battlePts');
+
+  s.loss.ALLY = 5000;
+  const lowLoss = B.report(s).battlePts;
+  assert.ok(lowLoss > highPocket, 'Lower casualties must score strictly higher battlePts');
+  assert.equal(B.report(s).battlePts, lowLoss, 'battlePts must be deterministic');
+});
+
 console.log(`\nAll ${passed} tests passed.`);
 

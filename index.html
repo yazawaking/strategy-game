@@ -1300,7 +1300,7 @@ globalThis.PocketBlitz=PocketBlitz;
         makeEl('span','rr-name',e.isMe?`${e.callsign}（あなた）`:e.callsign),
         makeEl('span','rr-rank',`${e.rank}·${e.title}`)
       );
-      const docName=B.DOCS[e.doc]?.name||e.doc;
+      const docName=B.DOCS[e.doc]||e.doc;
       const metaText=`${e.hours}h · 損害比 ${formatKdX10(e.kdX10)}:1 · 包囲 ${e.pocketPct}% · ${docName}`;
       main.append(top,makeEl('div','lb-row-meta',metaText));
       row.append(
@@ -1472,7 +1472,7 @@ globalThis.PocketBlitz=PocketBlitz;
     const d=B.dailyConfig(todayJst()),rec=records['DAILY|'+d.dateStr];
     const mLabel={PLAINS:'平原',FOREST:'森林',CORRIDOR:'山岳回廊',RANDOM:'ランダム'}[d.config.map]||d.config.map;
     const aLabel={GUIDED:'練習',NORMAL:'標準',MASTER:'上級'}[d.config.ai]||d.config.ai;
-    const dLabel=B.DOCS[d.config.doc]?.name||d.config.doc;
+    const dLabel=B.DOCS[d.config.doc]||d.config.doc;
     if($('daily-title'))$('daily-title').textContent=`📅 本日のデイリー作戦 #${d.dayNum}`;
     const live=dailyLiveSummary&&dailyLiveSummary.dateStr===d.dateStr?dailyLiveSummary:null;
     const liveText=live&&live.total>0?` · 参加${live.total}名${live.topPts?` (首位${format(live.topPts)}pt)`:''}`:'';
@@ -2128,7 +2128,7 @@ globalThis.PocketBlitz=PocketBlitz;
     const titleText=!finished?'SITUATION REPORT':win?'OPERATION COMPLETE':s.winner==='DRAW'?'STALEMATE':'OPERATION FAILED';
     g.fillStyle=!finished?'#edf1df':win?'#72d9cb':'#f08575';g.font='900 46px sans-serif';g.fillText(titleText,52,126);
     const mapName=MAP_LABEL[s.config.map]||s.config.map;
-    g.fillStyle='#a7b6b1';g.font='600 18px sans-serif';g.fillText(`${mapName} / ${AI_LABEL[s.config.ai]||s.config.ai} / ${B.DOCS[s.config.doc]?.name||s.config.doc} — ${s.reason||'作戦進行中'}`,52,162);
+    g.fillStyle='#a7b6b1';g.font='600 18px sans-serif';g.fillText(`${mapName} / ${AI_LABEL[s.config.ai]||s.config.ai} / ${B.DOCS[s.config.doc]||s.config.doc} — ${s.reason||'作戦進行中'}`,52,162);
     // Rank box
     g.fillStyle='#192528';g.strokeStyle='#e7cf8e88';g.lineWidth=2;g.fillRect(928,90,220,118);g.strokeRect(928,90,220,118);
     g.fillStyle='#e7cf8e';g.font='900 66px monospace';g.textAlign='center';g.fillText(r.rank,1000,164);
